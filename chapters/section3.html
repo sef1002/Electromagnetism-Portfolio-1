@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 3 — Energy Flow in Real Systems</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+        .system-diagram {
+      margin: 14px 0 16px;
+      padding: 10px 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #020617;
+    }
+    .system-diagram svg {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .chapter { max-width: 1100px; margin: 24px auto 40px; padding: 0 16px; }
+    .toc {
+      background: var(--panel);
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .toc a {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 2px 0;
+    }
+    .sec {
+      margin: 20px 0;
+      padding: 14px 14px 16px;
+      border-radius: 14px;
+      background: var(--panel-soft);
+      border: 1px solid var(--stroke);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .sec h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .sec h3 { font-size: 1.02rem; margin: 0.7rem 0 0.4rem; }
+
+    .eq {
+      background: #020617;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .note { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    .navrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid #374151;
+      font-size: 0.86rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); background:#020617; }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>Section 3 — Energy Flow in Real Systems</h1>
+        <p class="subtitle">Applying Poynting’s theorem to wires, capacitors, antennas and coils</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="#wire">Wire</a>
+      <a href="#capacitor">Capacitor</a>
+      <a href="#antenna">Antenna</a>
+      <a href="#induction">Inductive coupling</a>
+      <a href="#eddy">Eddy currents / braking</a>
+    </nav>
+  </div>
+</header>
+
+<main class="chapter">
+
+  <!-- TOC -->
+  <section class="toc">
+    <strong>On this page</strong>
+    <a href="#wire">1. Power flow into a resistive wire</a>
+    <a href="#capacitor">2. Power flow into a capacitor</a>
+    <a href="#antenna">3. Dipole antenna: energy leaving the source</a>
+    <a href="#induction">4. Coupled coils and inductive power transfer</a>
+    <a href="#eddy">5. Eddy currents and magnetic braking</a>
+  </section>
+
+  <!-- 1. WIRE -->
+  <section id="wire" class="sec">
+    <h2>1. Power flow into a resistive wire (Poynting inward)</h2>
+
+    <p>
+      Starting with the simplest system: a long resistive wire carrying a steady current.
+      The goal is to show that the electrical power \( P = VI = I^2 R \) is exactly equal
+      to the inward flux of the Poynting vector through the wire’s surface.
+    </p>
+
+    <h3>Setup</h3>
+    <p>
+      Considering a long, straight wire of radius \( a \), length \( L \), and resistivity \( \rho \).
+      A steady current \( I \) flows along the axis. Inside the wire there is a small but nonzero
+      axial electric field \( \mathbf{E} = E_x \hat{\mathbf x} \) that drives the conduction current
+      \( \mathbf{J} = \sigma \mathbf{E} \) with \( \sigma = 1/\rho \).
+    </p>
+
+    <p>
+      At the wire surface \( r = a \), the magnetic field is purely azimuthal:
+    </p>
+
+    <div class="eq">
+      $$B_\phi(a) = \frac{\mu_0 I}{2\pi a}$$
+    </div>
+
+    <p>
+      The Poynting vector is then
+    </p>
+
+    <div class="eq">
+      $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}$$
+    </div>
+
+    <p>
+      With \( \mathbf{E}\parallel\hat{\mathbf x} \) and \( \mathbf{B}\parallel\hat{\boldsymbol\phi} \),
+      the cross product points radially inward:
+    </p>
+
+    <div class="eq">
+      $$\mathbf{S} = S_r \hat{\mathbf r}
+         = -\,\frac{E_x B_\phi}{\mu_0}\,\hat{\mathbf r}$$
+    </div>
+
+    <h3>Power balance</h3>
+    <p>
+      Integrating \( \mathbf{S} \) over the cylindrical surface \( r = a \) to get the total power
+      flowing into the wire:
+    </p>
+
+    <div class="eq">
+      $$P_{\text{in}} = \iint \mathbf{S}\cdot d\mathbf{A}
+         = \iint S_r \, (2\pi a L)\, = E_x B_\phi \frac{2\pi a L}{\mu_0}$$
+    </div>
+
+    <p>
+      Using \( B_\phi = \mu_0 I / (2\pi a) \) and Ohm’s law in the conductor
+      \( I = \sigma E_x \pi a^2 = E_x \pi a^2 / \rho \), we obtain:
+    </p>
+
+    <div class="eq">
+      $$P_{\text{in}} = E_x I L = VI = I^2 R$$
+    </div>
+    
+    <p>
+      where \( R = \rho L / (\pi a^2) \) is the resistance and \( V = E_x L \) is the voltage drop.
+      So the inward Poynting flux matches the Joule heating in the wire.
+    </p>
+
+    <h3>Numerical check</h3>
+    <p>
+      For copper with \( \rho = 1.68\times10^{-8}\,\Omega\cdot\text{m} \), radius \( a=1.0\,\text{mm} \),
+      length \( L=1\,\text{m} \), and current \( I=10\,\text{A} \), we evaluate:
+    </p>
+
+    <div class="eq">
+      $$A = \pi a^2 \approx 3.14\times10^{-6}\,\text{m}^2$$
+      $$E_x = \frac{\rho I}{\pi a^2} \approx 5.35\times10^{-2}\,\text{V/m}$$
+      $$B_\phi(a) \approx 2.0\times10^{-3}\,\text{T}$$
+    </div>
+
+    <p>
+      Plugging these into \( \mathbf{S} = (1/\mu_0)\mathbf{E}\times\mathbf{B} \) and integrating gives a
+      power inflow consistent with \( I^2 R \). My wire simulation visualises this with inward Poynting
+      arrows converging on the conductor.
+    </p>
+  </section>
+
+  <!-- 2. CAPACITOR -->
+ <section id="capacitor" class="sec">
+  <h2>2. Power flow into a capacitor (field energy storage)</h2>
+
+  <p>
+    After analysing the resistive wire, we can now look at a parallel-plate capacitor being charged.
+    The aim is to show explicitly that the energy stored in the electric field,
+    \(\tfrac12 C V^2\), flows into the gap through the surrounding electromagnetic field,
+    not “through the wire”.
+  </p>
+
+  <h3>Geometry and capacitance</h3>
+  <p>
+   Considering two circular plates of radius \(R\), separated by a distance \(d\).
+    The area is \(A = \pi R^2\).
+    For a vacuum capacitor,
+  </p>
+
+  <div class="eq">
+    $$C = \varepsilon_0 \frac{A}{d}.$$
+  </div>
+
+  <p>
+    During charging, the voltage across the plates is \(V(t)\), and the electric field
+    between them is approximately uniform:
+  </p>
+
+  <div class="eq">
+    $$E_z(t) = \frac{V(t)}{d}.$$
+  </div>
+
+  <h3>Displacement current and magnetic field in the gap</h3>
+  <p>
+    There is no conduction current through the vacuum gap, but the time-varying electric
+    field produces a displacement current. Starting from the Ampère–Maxwell law:
+  </p>
+
+  <div class="eq">
+    $$\oint_C \mathbf{B}\cdot d\mathbf{l}
+      = \mu_0\left(I_{\text{cond}} + \varepsilon_0\frac{d\Phi_E}{dt}\right),$$
+  </div>
+
+  <p>
+    and using cylindrical symmetry with a circular loop of radius \(r\),
+    the B-field in the gap is
+  </p>
+
+  <div class="eq">
+    $$B_\phi(r,t)
+      = \frac{\mu_0\varepsilon_0}{2\pi r}\frac{d\Phi_E}{dt}
+      = \frac{\mu_0\varepsilon_0 A}{2\pi r d}\frac{dV}{dt}.$$
+  </div>
+
+  <p>
+    This shows that even though no charges move across the gap, a magnetic field still
+    forms due to the changing electric flux.
+  </p>
+
+  <h3>Poynting vector into the gap</h3>
+  <p>
+    The Poynting vector is
+  </p>
+
+  <div class="eq">
+    $$\mathbf{S}
+      = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}.$$
+  </div>
+
+  <p>
+    With \( \mathbf{E} = E_z \hat{\mathbf{z}} \) and \( \mathbf{B} = B_\phi \hat{\boldsymbol{\phi}} \),
+    the cross product points radially inward:
+  </p>
+
+  <div class="eq">
+    $$\mathbf{S} = -\,\frac{E_z B_\phi}{\mu_0}\,\hat{\mathbf r}.$$
+  </div>
+
+  <p>
+    Integrating over the cylindrical side surface of height \(d\):
+  </p>
+
+  <div class="eq">
+    $$P_{\text{in}} = \int_0^{2\pi}\!\int_0^{R}
+      S_r(r)\, (d\, r\, d\phi).$$
+  </div>
+
+  <p>
+    Substituting \(E_z = V/d\) and the expression for \(B_\phi\), the integral simplifies to:
+  </p>
+
+  <div class="eq">
+    $$P_{\text{in}} = V(t)\, I(t),$$
+  </div>
+
+  <p>
+    which is exactly the instantaneous electrical power supplied by the source.
+  </p>
+
+  <h3>Energy storage: recovering \(\frac12 CV^2\)</h3>
+  <p>
+    The field energy between the plates is
+  </p>
+
+  <div class="eq">
+    $$U(t) = \frac{1}{2}\varepsilon_0 E_z^2 A d
+           = \frac12 \left(\varepsilon_0\frac{A}{d}\right) V(t)^2
+           = \frac12 C V(t)^2.$$
+  </div>
+
+  <p>
+    Differentiating:
+  </p>
+
+  <div class="eq">
+    $$\frac{dU}{dt} = C V \frac{dV}{dt}.$$
+  </div>
+
+  <p>
+    Using the capacitor current relation \(I = C\, dV/dt\), we find:
+  </p>
+
+  <div class="eq">
+    $$\frac{dU}{dt} = V I = P_{\text{in}}.$$
+  </div>
+
+  <p>
+    This proves that the Poynting flux flowing into the capacitor gap equals the rate
+    at which field energy builds between the plates.
+  </p>
+
+  <h3>Numerical example</h3>
+  <p>
+    For \(R = 3\,\text{cm}\), \(d = 1\,\text{mm}\),
+    the capacitance is
+  </p>
+
+  <div class="eq">
+    $$C = \varepsilon_0\frac{\pi R^2}{d} \approx 2.5\,\text{nF}.$$
+  </div>
+
+  <p>
+    Charging this capacitor to \(10\,\text{V}\) stores:
+  </p>
+
+  <div class="eq">
+    $$U = \tfrac12 C V^2 \approx 1.25\times10^{-7}\,\text{J}.$$
+  </div>
+
+  <p>
+    The simulation shows this visually: as the voltage rises, Poynting vectors curve in from
+    the space around the capacitor and collapse into the gap, exactly matching the analytical
+    energy flow \(P = VI\).
+  </p>
+
+  <p class="note">
+    This makes the capacitor the cleanest example in the project where energy does not flow
+    into matter (like a wire) or away to infinity (like an antenna), but is stored locally
+    in an electric field region.
+  </p>
+</section>
+
+  <!-- 3. ANTENNA -->
+<section id="antenna" class="sec">
+  <h2>3. Dipole antenna: energy leaving the source</h2>
+
+  <p>
+    After analysing cases where energy flows into matter (wire) or into stored field energy
+    (capacitor), we can now study a system where energy leaves the source entirely: a radiating
+    dipole antenna. The aim of this section is to show how the Poynting vector carries power
+    away from the driven region and into space.
+  </p>
+
+  <h3>Geometry and driving current</h3>
+  <p>
+    Modelling a “short dipole”: a thin wire of length \( \ell \) along the \(z\)-axis,
+    with \( \ell \ll \lambda \). The current is driven at the feedpoint and oscillates as
+  </p>
+
+  <div class="eq">
+    $$I(t) = I_0 \cos(\omega t).$$
+  </div>
+
+  <p>
+    Charge accumulates at the wire ends and reverses every half-cycle, producing an oscillating
+    dipole moment
+  </p>
+
+  <div class="eq">
+    $$p(t) = p_0 \cos(\omega t),\qquad p_0 = \frac{I_0 \ell}{\omega}.$$
+  </div>
+
+  <p>
+    This dipole moment is the source of the radiated fields.
+  </p>
+
+  <h3>Near field, intermediate field and radiation zone</h3>
+  <p>
+    The fields around a dipole can be divided into three regions:
+  </p>
+
+  <ul>
+    <li><strong>Near field (reactive)</strong>: energy sloshes back and forth between
+        electric and magnetic storage; \(1/r^3\) terms dominate.</li>
+    <li><strong>Intermediate zone</strong>: mixed reactive and radiating behaviour,
+        containing \(1/r^2\) contributions.</li>
+    <li><strong>Radiation zone</strong>: pure outgoing wave; \(1/r\) terms dominate and
+        carry net energy away.</li>
+  </ul>
+
+  <p>
+    My simulation clearly shows this: close to the feed the fields are tightly curved and
+    out-of-phase; farther out, the E and B fields become transverse and in-phase.
+  </p>
+
+  <h3>Fields of a short dipole in the radiation zone</h3>
+  <p>
+    For \(r \gg \lambda\), the dominant terms are the transverse fields
+  </p>
+
+  <div class="eq">
+    $$E_\theta(r,t) =
+      \frac{\omega^2 p_0}{4\pi\varepsilon_0 c^2}\,
+      \frac{\sin\theta}{r}\cos(\omega t - kr),$$
+
+    $$B_\phi(r,t) =
+      \frac{1}{c}E_\theta(r,t).$$
+  </div>
+
+  <p>
+    These fields satisfy the plane-wave relationship \(E = cB\) and are both perpendicular
+    to the direction of propagation.
+  </p>
+
+  <h3>Poynting vector and radiated power</h3>
+  <p>
+    The instantaneous Poynting vector is
+  </p>
+
+  <div class="eq">
+    $$\mathbf{S}(r,t)
+      = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}.$$
+  </div>
+
+  <p>
+    In the radiation zone this simplifies to a purely radial vector:
+  </p>
+
+  <div class="eq">
+    $$S_r(r,t)
+      = \frac{E_\theta^2}{\mu_0 c}
+      = \frac{E_\theta^2}{\eta_0},$$
+  </div>
+
+  <p>
+    where \( \eta_0 = 377\,\Omega \) is the impedance of free space. The time average over
+    one cycle gives the radiated intensity:
+  </p>
+
+  <div class="eq">
+    $$\langle S_r(r,\theta)\rangle
+      = \frac{\omega^4 p_0^2}{32\pi^2\varepsilon_0 c^3}
+        \frac{\sin^2\theta}{r^2}.$$
+  </div>
+
+  <p>
+    Integrating over the surface of a sphere gives the total radiated power
+  </p>
+
+  <div class="eq">
+    $$P_{\text{rad}}
+      = \frac{1}{12\pi\varepsilon_0 c^3}
+        (I_0 \ell)^2 \omega^2.$$
+  </div>
+
+  <p>
+    This is one of the standard results for a short dipole. It allows us to define an
+    effective radiation resistance
+  </p>
+
+  <div class="eq">
+    $$R_r =
+      \frac{2P_{\text{rad}}}{I_0^2}
+      = 80\pi^2\left(\frac{\ell}{\lambda}\right)^2.$$
+  </div>
+
+  <p>
+    Radiation resistance describes how the antenna “looks” to the source: energy is not
+    dissipated as heat but carried away electromagnetically.
+  </p>
+
+  <h3>Numerical example</h3>
+  <p>
+    For a short dipole of length \( \ell = 5\ \text{cm} \) operating at 30 MHz
+    \((\lambda = 10\ \text{m})\),
+  </p>
+
+  <div class="eq">
+    $$R_r = 80\pi^2 \left(\frac{0.05}{10}\right)^2
+      \approx 0.013\,\Omega.$$
+  </div>
+
+  <p>
+    This value is typical: short antennas have very small radiation resistance,
+    which matches the weak far-field in my simulation.
+  </p>
+
+  <h3>Interpretation and connection to my simulation</h3>
+  <p>
+    The simulation of my dipole antenna captures the essential physics:
+  </p>
+
+  <ul>
+    <li>near the feed, energy oscillates but does not escape;</li>
+    <li>farther out, the E and B fields align as a transverse wave;</li>
+    <li>Poynting vectors point radially outward, showing power leaving the source;</li>
+    <li>the angular pattern follows the expected \(\sin^2\theta\) distribution.</li>
+  </ul>
+
+  <p class="note">
+    This section completes the progression of examples: wire (energy into matter),
+    capacitor (energy into fields), inductive coupling (energy between circuits),
+    and now antenna (energy leaving the system altogether).
+  </p>
+</section>
+
+  <!-- 4. INDUCTIVE COUPLING -->
+  <section id="induction" class="sec">
+    <h2>4. Coupled coils and inductive power transfer</h2>
+
+    <p>
+      We can now apply the same ideas to a pair of coupled coils. Instead of energy
+      leaving to infinity (antenna), it is exchanged between two nearby circuits
+      through the magnetic field linking them.
+    </p>
+
+    <h3>Mutual inductance and circuit picture</h3>
+    <p>
+      Considering two coaxial circular coils with mutual inductance \( M \),
+      self-inductances \( L_1, L_2 \), and coupling coefficient
+    </p>
+
+    <div class="eq">
+      $$k = \frac{M}{\sqrt{L_1 L_2}}$$
+    </div>
+
+    <p>
+      Flux linkages are
+    </p>
+
+    <div class="eq">
+      $$\Phi_{21} = M I_1,\qquad \Phi_{12} = M I_2$$
+    </div>
+
+    <p>
+      The induced voltages are
+    </p>
+
+    <div class="eq">
+      $$V_2 = -M\frac{d I_1}{dt},\qquad
+        V_1 = -L\frac{d I_1}{dt} - M\frac{d I_2}{dt}$$
+    </div>
+
+    <p>
+      The instantaneous power transferred through the field can be written as
+    </p>
+
+    <div class="eq">
+      $$P_{12} = M \frac{dI_1}{dt}\,I_2$$
+    </div>
+
+    <p>
+      Integrating over a cycle gives the net energy transmitted from coil 1 to
+      coil 2. In my simulations, I vary the separation distance and calculate
+      \( M(d) \), \( k(d) \), and the induced voltage, then compare them to
+      analytical scaling.
+    </p>
+
+    <h3>Poynting vector between coils</h3>
+    <p>
+      The Poynting vector gives a complementary picture. The primary coil current
+      \( I_1(t) \) produces a time-varying \( \mathbf{B} \) that threads the
+      secondary. The changing flux induces a circulating electric field and
+      current \( I_2(t) \).
+    </p>
+
+    <p>
+      Between the coils, the cross product
+    </p>
+
+    <div class="eq">
+      $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}$$
+    </div>
+
+    <p>
+      points from the source coil toward the receiver coil. At resonance, the
+      system behaves like a loosely coupled transformer: field energy moves back
+      and forth each half cycle, and the net flow is determined by phase and load.
+      My induction simulation shows \( \mathbf{S} \) looping through the gap rather
+      than along the wires.
+
+    <h3>4.2 Investigation: how mutual inductance changes with distance</h3>
+
+    <p>
+      In my project I performed a focused investigation on how the mutual inductance
+      \(M\) between two circular coils changes as I vary the separation distance \(d\)
+      between them. My aim was to compare the behaviour predicted by analytical models
+      with the behaviour shown by my numerical simulation.
+    </p>
+
+    <h3>Measurements and method</h3>
+    <p>
+      I drove the primary coil with a known time-varying current
+      \(I_1(t) = I_0 \cos(\omega t)\) and measured the induced voltage in the secondary:
+    </p>
+
+    <div class="eq">
+      $$V_2(t) = -\,M(d)\,\frac{d I_1}{dt} = M(d)\,\omega I_0 \sin(\omega t)$$
+    </div>
+
+    <p>
+      By recording the peak induced voltage \(V_{2,\text{max}}\) at each separation \(d\),
+      I calculated the mutual inductance using
+    </p>
+
+    <div class="eq">
+      $$M(d) = \frac{V_{2,\text{max}}}{\omega I_0}.$$
+    </div>
+
+    <p>
+      This gave me an experimental/simulated curve for \(M(d)\), which I compared
+      directly to the analytical falloff.
+    </p>
+
+    <h3>Theoretical scaling and comparison</h3>
+    <p>
+      For two coaxial loops of similar radius \(R\), the far-field behaviour of the
+      mutual inductance follows approximately a
+    </p>
+
+    <div class="eq">
+      $$M(d) \propto \frac{1}{d^3}$$
+    </div>
+
+    <p>
+      dependence when \(d \gg R\). My plot of \(M(d)\) from the simulation reproduced
+      this trend: the coupling drops sharply with distance and is very sensitive to
+      coil alignment.
+    </p>
+
+    <p>
+      When the separation becomes comparable to the coil radius, I observed the
+      flattening of the curve that is predicted by more exact formulas (e.g. the
+      Neumann integral). The simulation captured this behaviour as well.
+    </p>
+
+    <h3>Coupling coefficient</h3>
+    <p>
+      Using the measured \(M(d)\) along with the self-inductances \(L_1\) and \(L_2\),
+      I computed the coupling coefficient
+    </p>
+
+    <div class="eq">
+      $$k(d) = \frac{M(d)}{\sqrt{L_1 L_2}}.$$
+    </div>
+
+    <p>
+      This provided an intuitive scale from 0 (no coupling) to 1 (perfect coupling).
+      I confirmed in both theory and simulation that:
+    </p>
+
+    <ul>
+      <li>\(k\) is maximised when the coils are close and coaxial,</li>
+      <li>\(k\) decreases rapidly as separation increases,</li>
+      <li>small angular misalignments reduce coupling much faster than distance alone.</li>
+    </ul>
+
+    <p>
+      These results closely matched the behaviour I visualised in my inductive-coupling
+      simulation, where the Poynting vector funnels energy between the coils when
+      the coupling coefficient is high.
+    </p>
+
+    <h3>Conclusion of investigation</h3>
+    <p>
+      This investigation shows that the traditional circuit-diagram view of energy
+      transfer via mutual inductance has a very clear field-based explanation.
+      Increases or decreases in \(M(d)\) directly correspond to changes in the
+      strength and geometry of the Poynting flux between the coils. This links the
+      analytical formulas, the numerical simulation, and the physical intuition into
+      one consistent picture.
+    </p>
+    
+      
+  </section>
+
+  <!-- 5. EDDY CURRENTS -->
+<section id="eddy" class="sec">
+  <h2>5. Eddy currents and magnetic braking</h2>
+
+  <p>
+    We now move onto analysing eddy currents and magnetic braking. This section is important because
+    it combines motion, induction, power dissipation and Poynting flow in a single system.
+    The goal is to show how mechanical work done on a moving conductor is transferred
+    into electromagnetic fields and then dissipated as heat inside the material.
+  </p>
+
+  <h3>Physical setup</h3>
+  <p>
+    Considering a conducting plate of thickness \(t\) moving with velocity
+    \( \mathbf{v} = v \hat{\mathbf x} \) into a region of uniform magnetic field
+    \( \mathbf{B} = B_0 \hat{\mathbf z} \).
+    This is the classic “eddy current brake” geometry.
+  </p>
+
+  <p>
+    As the plate enters the field region, charges inside it experience a magnetic force
+  </p>
+
+  <div class="eq">
+    $$\mathbf{F} = q\,\mathbf{v}\times\mathbf{B}.$$
+  </div>
+
+  <p>
+    This acts like an effective motional electric field:
+  </p>
+
+  <div class="eq">
+    $$\mathbf{E}_{\text{mot}} = \mathbf{v}\times\mathbf{B}.$$
+  </div>
+
+  <p>
+    Its direction is perpendicular to both \(v\) and \(B\). In the geometry,
+    \( \mathbf{E}_{\text{mot}} = v B_0\,\hat{\mathbf y}. \)
+  </p>
+
+  <h3>Induced eddy currents</h3>
+  <p>
+    The motional field drives circulating currents inside the plate. For a material
+    of conductivity \( \sigma \),
+  </p>
+
+  <div class="eq">
+    $$\mathbf{J} = \sigma\,\mathbf{E}_{\text{mot}} = \sigma v B_0\,\hat{\mathbf y}.$$
+  </div>
+
+  <p>
+    However, because these currents form closed loops, their distribution is not uniform:
+    currents concentrate near the leading and trailing edges of the magnetic-field region.
+    My simulation visualises these loops directly.
+  </p>
+
+  <h3>Power dissipation and heating</h3>
+  <p>
+    The local power density converted into heat is
+  </p>
+
+  <div class="eq">
+    $$p = \mathbf{J}\cdot\mathbf{E}.$$
+  </div>
+
+  <p>
+    Using the constitutive relation \( \mathbf{J} = \sigma \mathbf{E} \),
+  </p>
+
+  <div class="eq">
+    $$p = \sigma E_{\text{mot}}^2 = \sigma v^2 B_0^2.$$
+  </div>
+
+  <p>
+    This shows that heating increases quadratically with both speed and magnetic field.
+    This matches the behaviour of real magnetic brakes.
+  </p>
+
+  <h3>Mechanical power → electromagnetic power</h3>
+  <p>
+    A braking force \(F_{\text{brake}}\) opposes the plate’s motion. The mechanical
+    power removed from the plate is
+  </p>
+
+  <div class="eq">
+    $$P_{\text{mech}} = F_{\text{brake}}\,v.$$
+  </div>
+
+  <p>
+    At the same time, the electromagnetic power delivered to the conductor is
+  </p>
+
+  <div class="eq">
+    $$P_{\text{EM}} = \iiint p \, dV
+      = \iiint \mathbf{J}\cdot\mathbf{E}\, dV.$$
+  </div>
+
+  <p>
+    In steady motion, we find:
+  </p>
+
+  <div class="eq">
+    $$P_{\text{mech}} = P_{\text{EM}}.$$
+  </div>
+
+  <p>
+    This is an energy-conservation statement: the work done by pulling the plate is
+    exactly equal to the electrical power dissipated as heat.
+  </p>
+
+  <h3>Poynting vector picture</h3>
+  <p>
+    The Poynting vector in the plate is
+  </p>
+
+  <div class="eq">
+    $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}
+      = \frac{1}{\mu_0}(\mathbf{v}\times\mathbf{B})\times\mathbf{B}.$$
+  </div>
+
+  <p>
+    For a uniform \(B_0 \hat{\mathbf z}\), we obtain
+  </p>
+
+  <div class="eq">
+    $$\mathbf{S} = -\,\frac{v B_0^2}{\mu_0}\,\hat{\mathbf x}.$$
+  </div>
+
+  <p>
+    The negative sign means energy flows <em>into</em> the conductor from the magnetic-field
+    region, in the same direction as the braking force. My simulation displays this as
+    Poynting flux diving into the plate wherever the eddy currents are strongest.
+  </p>
+
+  <h3>Scaling of the braking force</h3>
+  <p>
+    Using the expressions above, the braking force comes out proportional to
+  </p>
+
+  <div class="eq">
+    $$F_{\text{brake}} \propto \sigma\,v\,B_0^2\,A_{\text{eff}},$$
+  </div>
+
+  <p>
+    where \(A_{\text{eff}}\) is the effective area of the region where currents form.
+    In practice:
+  </p>
+
+  <ul>
+    <li>doubling the magnetic field <strong>quadruples</strong> the braking force,</li>
+    <li>doubling the velocity <strong>doubles</strong> the braking force,</li>
+    <li>more conductive materials dissipate more power.</li>
+  </ul>
+
+  <p>
+    These predictions line up with what we can see in the simulation: the Poynting flux grows
+    dramatically as either \(v\) or \(B_0\) increases, and the eddy-current loops widen or
+    compress depending on plate geometry.
+  </p>
+
+  <h3>Numerical example</h3>
+  <p>
+    For an aluminium plate (\(\sigma \approx 3.5\times10^7 \,\text{S/m}\)) moving at
+    \(v = 2\,\text{m/s}\) through a \(B_0 = 0.4\,\text{T}\) field:
+  </p>
+
+  <div class="eq">
+    $$p = \sigma v^2 B_0^2
+      \approx 3.5\times10^7 \cdot 4 \cdot 0.16
+      \approx 2.24\times10^7\,\text{W/m}^3.$$
+  </div>
+
+  <p>
+    This high local dissipation density matches the bright hotspot that appears in my
+    simulation where the plate meets the magnetic-field region.
+  </p>
+
+  <h3>Interpretation</h3>
+  <p>
+    Eddy currents provide a clean example of mechanical energy being converted into
+    electromagnetic energy before ultimately becoming heat. By combining the motional
+    EMF, induced currents, local dissipation \(p = \mathbf{J}\cdot\mathbf{E}\), and
+    Poynting flux, the full pathway becomes clear:
+  </p>
+
+  <div class="eq">
+    $$\text{mechanical work} \;\rightarrow\;
+      \text{fields} \;\rightarrow\;
+      \text{currents} \;\rightarrow\;
+      \text{heat}.$$
+  </div>
+
+  <p class="note">
+    My eddy-current simulation visualises every step of this chain, making the braking
+    mechanism easy to interpret physically.
+  </p>
+
+</section>
+
+  <div class="navrow">
+    <a class="btn" href="section2.html">← Section 2</a>
+    <a class="btn" href="../index.html">Back to Home</a>
+  </div>
+<div class="navrow">
+  <a class="btn" href="section2.html">← Section 2</a>
+  <a class="btn" href="section4.html">Next: Section 4 →</a>
+</div>
+</main>
+
+<footer class="foot">
+  <div>© <span id="yr"></span> Yousef Fayad • Maxwell’s Equations Portfolio</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

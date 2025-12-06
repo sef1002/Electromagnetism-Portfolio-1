@@ -1,0 +1,219 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eddy Currents — Energy Inflow (Centered)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#0f1116;color:#e6e6e6;font:14px system-ui}
+  canvas{display:block;width:100vw;height:100vh}
+
+  #ui,#legend,#caption{
+    position:fixed; z-index:10; background:#1b1e25d9; border:1px solid #333; border-radius:10px;
+    padding:10px 12px; backdrop-filter:blur(6px); color:#f0f0f0
+  }
+  #ui{left:12px; top:12px; min-width:300px}
+  #legend{right:12px; top:12px; line-height:1.6}
+  #caption{
+    left:50%; transform:translateX(-50%);
+    bottom:12px; text-align:center; line-height:1.35; padding:10px 16px; max-width:min(820px, 90vw)
+  }
+
+  #ui label{display:block; margin-top:8px}
+  #ui input[type="range"]{width:240px}
+  #ui button{margin-right:8px; margin-top:6px}
+
+  .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .B{background:#86a3ff}.E{background:#00ffff}.S{background:#00ff88}
+</style>
+</head>
+<body>
+
+<!-- Controls -->
+<div id="ui">
+  <div style="font-weight:600;margin-bottom:6px">Eddy Currents — Controls</div>
+  <button id="play">Pause</button>
+  <button id="reset">Reset</button>
+  <label>Speed v (arb): <span id="vread">1.0</span>
+    <input id="v" type="range" min="0.2" max="4.0" step="0.1" value="1.0">
+  </label>
+  <label>Conductivity σ (arb): <span id="sread">1.0</span>
+    <input id="sigma" type="range" min="0.2" max="3.0" step="0.1" value="1.0">
+  </label>
+  <label>Field strength B (arb): <span id="bread">1.0</span>
+    <input id="B" type="range" min="0.2" max="3.0" step="0.1" value="1.0">
+  </label>
+  <div style="opacity:.85;font-size:12px;margin-top:6px;line-height:1.25">
+    Motional field: <i>E</i> ≈ <i>v</i>×<i>B</i> (cyan loops).<br>
+    Power inflow: <i>S</i> = (1/μ₀) <i>E</i>×<i>B</i> (green, into plate).<br>
+    Drag & heating scale like σ·B²·v².
+  </div>
+</div>
+
+<!-- Legend / key -->
+<div id="legend">
+  <div><span class="sw B"></span>Magnetic field region (B)</div>
+  <div><span class="sw E"></span>Induced eddy loops (E, J)</div>
+  <div><span class="sw S"></span>Poynting inflow (S)</div>
+</div>
+
+<!-- Caption -->
+<div id="caption">
+  <div style="font-weight:600;margin-bottom:4px">Eddy Currents Convert Motion into Heat</div>
+  <div style="font-size:13px;opacity:.9">
+    As the plate oscillates through the magnetic region, the motional field (<i>v</i>×<i>B</i>) drives closed eddy currents (cyan).
+    The local energy flux <i>S</i> = (1/μ₀) <i>E</i>×<i>B</i> points into the plate (green), showing mechanical work is absorbed and dissipated as heat.
+    Increasing <i>v</i>, <i>σ</i>, or <i>B</i> strengthens the inflow (∝ σ·B²·v²).
+  </div>
+</div>
+
+<canvas id="cv"></canvas>
+<script>
+(()=>{
+  const cnv=document.getElementById('cv'), ctx=cnv.getContext('2d');
+
+  // Use CSS pixels for layout (avoid devicePixelRatio drift)
+  let vw=innerWidth, vh=innerHeight;
+  function resize(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    vw=innerWidth; vh=innerHeight;
+    cnv.width=Math.floor(vw*dpr);
+    cnv.height=Math.floor(vh*dpr);
+    cnv.style.width=vw+'px';
+    cnv.style.height=vh+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0); // 1 unit == 1 CSS px
+  }
+  addEventListener('resize',resize); resize();
+
+  // UI
+  const vEl=document.getElementById('v'), sEl=document.getElementById('sigma'), bEl=document.getElementById('B');
+  const vRead=document.getElementById('vread'), sRead=document.getElementById('sread'), bRead=document.getElementById('bread');
+  const playBtn=document.getElementById('play'), resetBtn=document.getElementById('reset');
+  let v=+vEl.value, sigma=+sEl.value, Bmag=+bEl.value;
+  function updateReads(){ vRead.textContent=v.toFixed(1); sRead.textContent=sigma.toFixed(1); bRead.textContent=Bmag.toFixed(1); }
+  [vEl,sEl,bEl].forEach(el=>el.addEventListener('input',()=>{ v=+vEl.value; sigma=+sEl.value; Bmag=+bEl.value; updateReads(); }));
+  updateReads();
+
+  // Geometry
+  const plateW=300, plateH=160, BzoneW=420, BzoneH=plateH+40;
+
+  // Anim state
+  let running=true, t0=performance.now(), tHold=0;
+  playBtn.onclick=()=>{ running=!running; playBtn.textContent=running?'Pause':'Play'; if(running) t0=performance.now()-tHold*1000; };
+  resetBtn.onclick=()=>{ t0=performance.now(); tHold=0; running=true; playBtn.textContent='Pause'; };
+
+  function draw(){
+    const now=performance.now();
+    const t=running?(now-t0)/1000:tHold; if(!running) tHold=t;
+
+    // Center (CSS px)
+    const cx=vw/2, cy=vh/2;
+
+    // Fixed B-region in center
+    const Bx=cx-BzoneW/2, By=cy-BzoneH/2;
+
+    // Plate oscillates around center
+    const pxBase=cx-plateW/2, pyBase=cy-plateH/2;
+    const motionAmp=150;
+    const px = pxBase + motionAmp*Math.sin(0.8*v*t);
+    const py = pyBase;
+
+    // Scales
+    const Sscale=Math.min((sigma*Bmag*Bmag*v*v)/6,3.5);
+    const Escale=Math.min((v*Bmag)/2.5,2.0);
+
+    ctx.clearRect(0,0,vw,vh);
+
+    // Subtle grid (for depth)
+    drawGrid();
+
+    // B region (blue)
+    ctx.fillStyle='#1b2a52'; ctx.globalAlpha=0.45; ctx.fillRect(Bx,By,BzoneW,BzoneH);
+    ctx.globalAlpha=1; ctx.strokeStyle='#294a9b'; ctx.lineWidth=2; ctx.strokeRect(Bx,By,BzoneW,BzoneH);
+
+    // Plate
+    const grad=ctx.createLinearGradient(px,py,px,py+plateH);
+    grad.addColorStop(0,'#2a2f3a'); grad.addColorStop(1,'#1f232c');
+    ctx.fillStyle=grad; ctx.strokeStyle='#4a4f5d'; ctx.lineWidth=2;
+    ctx.fillRect(px,py,plateW,plateH); ctx.strokeRect(px,py,plateW,plateH);
+
+    // Velocity arrow (flips with direction)
+    const vy=py+plateH+18;
+    const dir = Math.sign(Math.cos(0.8*v*t))||1;
+    const vx0 = px + plateW/2 - 30*dir;
+    const vx1 = vx0 + 60*dir;
+    ctx.strokeStyle='#e6e6e6'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(vx0,vy); ctx.lineTo(vx1,vy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(vx1,vy);
+    ctx.lineTo(vx1-10*dir,vy-5); ctx.lineTo(vx1-10*dir,vy+5);
+    ctx.closePath(); ctx.fillStyle='#e6e6e6'; ctx.fill();
+    ctx.font='12px system-ui'; ctx.fillText('v', vx1+6*dir, vy+4);
+
+    // Overlap region (for loops & S)
+    const ix0=Math.max(px,Bx), ix1=Math.min(px+plateW,Bx+BzoneW);
+    const iy0=Math.max(py,By), iy1=Math.min(py+plateH,By+BzoneH);
+
+    // Eddy loops (cyan)
+    if(ix1>ix0 && iy1>iy0){
+      const cols=4, rows=3;
+      ctx.strokeStyle='#00ffff'; ctx.lineWidth=2;
+      for(let i=0;i<cols;i++){
+        for(let j=0;j<rows;j++){
+          const cxL=ix0+(i+0.5)*(ix1-ix0)/cols;
+          const cyL=iy0+(j+0.5)*(iy1-iy0)/rows;
+          const r=10+6*Escale, phase=0.6*t*v*(i%2?1:-1);
+          ctx.beginPath(); ctx.arc(cxL,cyL,r,0,2*Math.PI); ctx.stroke();
+          const angle=phase%(2*Math.PI);
+          const ax=cxL+r*Math.cos(angle), ay=cyL+r*Math.sin(angle);
+          const tx=-Math.sin(angle), ty=Math.cos(angle);
+          ctx.beginPath(); ctx.moveTo(ax,ay);
+          ctx.lineTo(ax-8*tx+5*ty, ay-8*ty-5*tx);
+          ctx.lineTo(ax-8*tx-5*ty, ay-8*ty+5*tx);
+          ctx.closePath(); ctx.fillStyle='#00ffff'; ctx.globalAlpha=0.9; ctx.fill(); ctx.globalAlpha=1;
+        }
+      }
+    }
+
+    // Poynting S (green) at entry/exit edges
+    if(ix1>ix0){
+      const rows=10; ctx.strokeStyle='#00ff88'; ctx.fillStyle='#00ff88';
+      for(let j=0;j<rows;j++){
+        const y=py+(j+0.5)*plateH/rows;
+        const L=Math.min(Sscale*24,26);
+        const alpha=0.25+0.6*Sscale;
+        ctx.globalAlpha=alpha;
+        arrowIn(ix0,y,+1,L); // left inward
+        arrowIn(ix1,y,-1,L); // right inward
+      }
+      ctx.globalAlpha=1;
+    }
+
+    requestAnimationFrame(draw);
+
+    function arrowIn(xEdge,y,inward,L){
+      const x0=xEdge+inward*4, x1=x0+inward*L;
+      ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1,y);
+      ctx.lineTo(x1-8*inward,y-5); ctx.lineTo(x1-8*inward,y+5);
+      ctx.closePath(); ctx.fill();
+    }
+
+    function drawGrid(){
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = '#222831';
+      ctx.lineWidth = 1;
+      const step = 32;
+      const x0 = (step - (0 % step)) % step;
+      for(let x=x0; x<vw; x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,vh); ctx.stroke(); }
+      for(let y=x0; y<vh; y+=step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(vw,y); ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
