@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 6 — How the figures work — Where does the energy go?</title>
+  <link rel="stylesheet" href="../assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="../index.html">Contents</a>
+    <a href="../wire.html">Interactive figures</a>
+    <span class="here">Section 6 of 7</span>
+  </nav>
+  <h1>How the figures work</h1>
+  <p class="dek">The models behind the five interactive figures, and how each one is checked.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+</header>
+
+<main class="chapter">
+<section class="toc">
+  <strong>On this page</strong>
+  <a href="#overview">1. What the figures are</a>
+  <a href="#core">2. The shared core</a>
+  <a href="#models">3. The five models</a>
+  <a href="#checks">4. How each one is checked</a>
+  <a href="#limits">5. What they do and do not model</a>
+</section>
+
+<section id="overview" class="sec">
+  <h2>1. What the figures are</h2>
+  <p>
+    The five interactive figures are not animations laid on top of the theory. Each one evaluates the
+    field expressions that are derived in Sections 2–5 and uses them to compute the quantities the
+    argument is about: the Poynting vector, and the power it carries. They are not general Maxwell solvers.
+    Each picks a geometry with a closed-form (or nearly closed-form) answer and evaluates it on a 2-D slice.
+  </p>
+  <p>
+    Every figure has the same layout: controls at the top, a numbered figure, and a read-out under it. The
+    read-out always includes <em>two numbers that should agree</em>, one from the fields and one from a
+    circuit or mechanical argument. The ratio sits next to them so that a mistake would be visible.
+  </p>
+  <p class="note">
+    The colour key is the same on every page: E red, B blue, S (energy flow) amber, current violet.
+  </p>
+</section>
+
+<section id="core" class="sec">
+  <h2>2. The shared core</h2>
+  <h3>Canvases</h3>
+  <p>
+    Each figure is drawn on a canvas sized from its CSS box times the device pixel ratio, so it is sharp on
+    high-density screens and re-draws when the window changes size or the system switches between light and
+    dark. Colours are read from the page’s CSS variables, so the figures follow the theme.
+  </p>
+  <div class="code">const dpr = Math.min(devicePixelRatio, 3);
+canvas.width = canvas.clientWidth * dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);</div>
+  <h3>Time</h3>
+  <p>
+    One play loop drives the animation with <code>requestAnimationFrame</code>; it pauses when the tab is
+    hidden and honours the reduced-motion setting. Time is measured in cycles or in units of the circuit time
+    constant, so the speed slider changes how fast you watch without changing the physics.
+  </p>
+  <h3>Special functions and contours</h3>
+  <p>
+    The coupled-loop figure needs complete elliptic integrals \(K(m)\) and \(E(m)\), computed with the
+    arithmetic–geometric mean. Magnetic field lines are drawn as contours of the flux function
+    \( \psi = 2\pi r A_\phi \), traced with a marching-squares routine at equal steps of flux.
+  </p>
+</section>
+
+<section id="models" class="sec">
+  <h2>3. The five models</h2>
+  <h3>Wire</h3>
+  <p>
+    \(E = I/\sigma\pi a^2\) along the axis, \(B_\phi\) from Ampère’s law (linear inside, \(1/r\) outside), and
+    \(\mathbf S=\mathbf E\times\mathbf B/\mu_0\) pointing inward. Two views: a cross-section and a side view.
+  </p>
+  <h3>Capacitor</h3>
+  <p>
+    Uniform \(E=V/d\) in the gap with the source either a charge/discharge square wave through a series resistor
+    or a sine. \(B_\phi=\tfrac12\mu_0\varepsilon_0 r\,\dot E\) inside the plates and \(\propto 1/r\) beyond.
+  </p>
+  <h3>Dipole antenna</h3>
+  <p>
+    The exact fields of a short dipole, all three terms in \(1/r\), \(1/r^2\) and \(1/r^3\), in the plane of the
+    axis. The map is the radial energy flux, which changes sign near the antenna.
+  </p>
+  <h3>Coupled loops</h3>
+  <p>
+    The vector potential of a circular loop through elliptic integrals gives \(A_\phi\), and then \(\mathbf B=\nabla\times\mathbf A\)
+    and \(E_\phi=-\partial A_\phi/\partial t\). The load loop’s current comes from its circuit equation, and the total
+    fields are the sum of the two loops.
+  </p>
+  <h3>Eddy currents</h3>
+  <p>
+    The thin-sheet, low-magnetic-Reynolds-number solution for a circular field patch: uniform current inside and a
+    dipole return flow outside. The current lines are traced numerically from that field.
+  </p>
+</section>
+
+<section id="checks" class="sec">
+  <h2>4. How each one is checked</h2>
+  <ul>
+    <li><strong>Wire.</strong> Power from \(\oint\mathbf S\cdot d\mathbf A\) against \(I^2R\): ratio 1 for every material and size.</li>
+    <li><strong>Capacitor.</strong> The flux of S through the rim against a numerical derivative of \(\tfrac12CV^2\): the curves lie on top of each other.</li>
+    <li><strong>Antenna.</strong> The cycle-averaged flux through spheres of different radii is the same, \(1/3\pi\) in the figure’s units, to five digits. The formulas also satisfy Faraday’s law numerically.</li>
+    <li><strong>Coupled loops.</strong> \(M\) from the Neumann formula equals the flux of \(A\) through loop 2. The time-averaged flux of S into a small torus around loop 2 equals \(\tfrac12|I_2|^2R\) to five digits across the separations, frequencies and loads I tried.</li>
+    <li><strong>Eddy currents.</strong> \(\nabla\cdot\mathbf J=0\) on both sides of the patch edge, the normal component of J is continuous across it, and the integrated heat equals \(Fv\).</li>
+  </ul>
+  <p class="note">
+    This kind of check is how I found an error in my own notes while making the figures: the capacitor example in
+    Section 3 is 25 pF, not 2.5 nF.
+  </p>
+</section>
+
+<section id="limits" class="sec">
+  <h2>5. What they do and do not model</h2>
+  <p>
+    These are visual explanations built on analytic solutions. They are not numerical solvers, so they do not
+    cover diffraction, non-linear materials, or geometries without a closed-form answer. Specific limits:
+  </p>
+  <ul>
+    <li>The wire ignores the surface charges that guide the field in a real circuit.</li>
+    <li>The capacitor ignores fringe fields outside the plates and draws the gap larger than it is.</li>
+    <li>The antenna and coupled-loop figures are in free space with ideal sources; the loops are quasi-static.</li>
+    <li>The eddy-current model is a thin sheet and needs \(\mu_0\sigma v t\ll1\); the read-out flags when it is not.</li>
+    <li>Arrow lengths and colour scales are compressed so weak regions stay visible. Numbers in the read-outs are not compressed.</li>
+  </ul>
+  <p>
+    The next step would be a 2-D finite-difference time-domain solver that needs none of these symmetries.
+  </p>
+</section>
+
+  <nav class="pager" aria-label="Sections">
+    <a class="btn ghost" href="section5.html">← Section 5</a>
+    <a class="btn ghost" href="../index.html">Contents</a>
+    <a class="btn ghost" href="section7.html">Section 7 →</a>
+  </nav>
+</main>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

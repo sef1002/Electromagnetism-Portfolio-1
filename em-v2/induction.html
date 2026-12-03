@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coupled loops — Where does the energy go?</title>
+  <link rel="stylesheet" href="assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="chapters/section3.html#induction">Read the derivation (Section 3 · §4)</a>
+    <span class="here">Figure 4 of 5</span>
+  </nav>
+  <h1>Energy crosses the gap between <em>two loops</em></h1>
+  <p class="dek">The primary loop is driven; the secondary only has a resistor. Its power arrives through the field between them, and a surface integral of S says exactly how much.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+  <ul class="key" aria-label="Colour key">
+    <li><i class="kE"></i>E electric field</li><li><i class="kB"></i>B magnetic field</li>
+    <li><i class="kS"></i>S Poynting vector (energy flow)</li><li><i class="kJ"></i>J / I current</li>
+  </ul>
+</header>
+
+<div class="toolbar" role="group" aria-label="Controls">
+  <div class="tb-row">
+    <label class="ctl"><span class="name">Loop radius a</span><input type="range" id="a" min="2" max="10" step="0.5" value="5"><output id="aOut" for="a"></output></label>
+    <label class="ctl"><span class="name">Separation d</span><input type="range" id="dr" min="0.1" max="4" step="0.05" value="0.5"><output id="drOut" for="dr"></output></label>
+    <label class="ctl"><span class="name">Frequency</span><input type="range" id="f" min="3" max="7" step="0.05" value="6"><output id="fOut" for="f"></output></label>
+    <label class="ctl"><span class="name">Load R</span><input type="range" id="R" min="-2" max="1" step="0.05" value="-1.3"><output id="ROut" for="R"></output></label>
+  </div>
+  <div class="tb-row">
+    <fieldset class="seg" aria-label="S display"><input type="radio" name="mode" id="mode-inst" value="inst" checked><label for="mode-inst">Instantaneous</label><input type="radio" name="mode" id="mode-avg" value="avg"><label for="mode-avg">Time-averaged</label></fieldset>
+    <label class="toggle"><input type="checkbox" id="tB" checked><span>B lines</span></label><label class="toggle"><input type="checkbox" id="tS" checked><span>S arrows</span></label><label class="toggle"><input type="checkbox" id="tE" checked><span>E</span></label>
+    <button class="btn primary" id="play" type="button" aria-pressed="true">Pause</button>
+    <label class="ctl"><span class="name">Speed</span><input type="range" id="spd" min="0.05" max="1" step="0.05" value="0.25"><output id="spdOut" for="spd"></output></label>
+  </div>
+</div>
+
+<figure class="figure" id="fig1">
+  <canvas id="fm" class="r43" role="img" aria-label="Two coaxial loops with B field lines, E and S"></canvas>
+  <figcaption><strong>Figure 1.</strong> A cut through the axis of two coaxial loops. <span class="c-B">B</span> field lines are drawn at equal steps of flux. <span class="c-E">E</span> circles the axis, so in this plane it is ⊙ or ⊗. <span class="c-S">S</span> arrows: the instantaneous view sloshes back and forth; the time-averaged view shows the steady flow of real power from the driven loop towards the load loop. <span class="tip">Switch to time-averaged and make the load smaller or larger to see the flow change.</span></figcaption>
+</figure>
+
+<div class="fig-grid">
+  <figure class="figure" id="fig2">
+    <canvas id="fi" class="mid" role="img" aria-label="Currents in both loops over one cycle"></canvas>
+    <figcaption><strong>Figure 2.</strong> The currents over one cycle. The load current is driven by the emf, and lags it by an amount that depends on ωL/R.</figcaption>
+  </figure>
+  <figure class="figure" id="fig3">
+    <canvas id="fmd" class="mid" role="img" aria-label="Mutual inductance against separation"></canvas>
+    <figcaption><strong>Figure 3.</strong> Mutual inductance against separation, both axes logarithmic. It levels off when the loops touch and falls as 1/d³ when they are far apart. <span class="tip">Drag the dot to change d.</span></figcaption>
+  </figure>
+</div>
+
+<div class="readout" aria-live="polite">
+  <div class="stat B"><div class="k">Mutual inductance M</div><div class="v" id="rM">–</div><div class="s" id="rK"></div></div>
+  <div class="stat J"><div class="k">Load current I₂</div><div class="v" id="rI2">–</div><div class="s" id="rI2s"></div></div>
+  <div class="stat "><div class="k">Load power ½I₂²R</div><div class="v" id="rPL">–</div><div class="s">from the circuit</div></div>
+  <div class="stat S"><div class="k">Flux of S into loop 2</div><div class="v" id="rPS">–</div><div class="s">surface integral</div></div>
+  <div class="stat "><div class="k">Ratio</div><div class="v" id="rRat">–</div><div class="s">should be 1</div></div>
+</div>
+
+<div class="article">
+  <section>
+    <h2>Two loops, one circuit equation</h2>
+    <p>The driven loop carries \(I_1=I_0\cos\omega t\). The load loop has self-inductance \(L\) and resistance \(R\), and its emf comes from the changing flux of loop 1, so \(R I_2+L\dot I_2=-M\dot I_1\). In phasor form</p>
+    <div class="disp">\[I_2=-\frac{j\omega M}{R+j\omega L}\,I_1.\]</div>
+    <p>M is the Neumann integral for two coaxial circles, evaluated with elliptic integrals. For ωL ≫ R, \(|I_2|\to (M/L)I_1\), which is why a high frequency or a small load couples so much better.</p>
+    <aside class="note"><span class="tag">Try it</span>Loops close together and a small load.<button class="try" type="button" data-set='{"dr": 0.2, "R": -1.5}'>Close, low load →</button></aside>
+  </section>
+
+  <section>
+    <h2>Where the energy is</h2>
+    <p>Everything in Figure 1 comes from the vector potential \(A_\phi\) of a current loop. B is its curl, and the induced electric field is \(E_\phi=-\partial A_\phi/\partial t\). The total fields are the sum of loop 1 and loop 2, and \(\mathbf S=\mathbf E\times\mathbf B/\mu_0\) is built from the totals.</p>
+    <p>Averaged over a cycle, S flows from loop 1 across the gap and into loop 2. Each loop’s own field exchanges energy with its own current (that part averages to nothing), but the cross terms are what carry power across.</p>
+  </section>
+
+  <section>
+    <h2>The check</h2>
+    <p>Take a small closed surface around loop 2, a torus a fraction of the radius thick, and add up the time-averaged S through it. The result is the power loop 2 absorbs from the field. The circuit gives the same quantity as \(\tfrac12|I_2|^{2}R\). The ratio above is 1 to five digits for every setting, so S is not a decoration: it accounts for the energy exactly.</p>
+    <p>The energy does not run along a wire from one loop to the other. There is no wire; the field in the gap carries it.</p>
+    <aside class="note"><span class="tag">Related</span>Section 3 §4 derives M(d) ∝ 1/d³ for d ≫ a; Figure 3 shows the full curve.</aside>
+  </section>
+
+  <section>
+    <h2>What is simplified</h2>
+    <p>The loops are thin filaments with wire radius a/25 used only for the self-inductance. The fields are quasi-static: no radiation, no delay, so the loops must be small compared with the wavelength (true throughout the slider range for the radii allowed). The primary current is imposed, as if from an ideal source, and the primary’s own resistance is left out; the power through the surface is the power drawn from the primary’s field by the load. Arrow lengths grow as the square root of the local magnitude so that weak regions stay visible.</p>
+  </section>
+
+</div>
+
+<nav class="pager" aria-label="Figures">
+  <a class="btn ghost" href="antenna.html">← Antenna</a>
+  <a class="btn" href="chapters/section3.html#induction">Read the derivation</a>
+  <a class="btn ghost" href="eddy_currents.html">Eddy currents →</a>
+</nav>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<noscript>This figure needs JavaScript.</noscript>
+<script src="assets/sim-core.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/induction.js"></script>
+</body>
+</html>

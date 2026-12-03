@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Where does the energy go? — Maxwell’s equations portfolio</title>
+  <meta name="description" content="Maxwell’s equations and the Poynting vector: derivations and five interactive figures showing where electromagnetic energy actually goes.">
+  <link rel="stylesheet" href="assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="#sections">Sections</a>
+    <a href="#figures">Interactive figures</a>
+    <a href="#about">About</a>
+  </nav>
+  <h1>Where does the energy go?</h1>
+  <p class="dek">Fields, not wires, carry electromagnetic energy. Seven written sections and five interactive figures that follow the Poynting vector through a wire, a capacitor, an antenna, a pair of coupled coils and a moving plate.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+  <ul class="key" aria-label="Colour key used in every figure">
+    <li><i class="kE"></i>E electric field</li><li><i class="kB"></i>B magnetic field</li>
+    <li><i class="kS"></i>S Poynting vector (energy flow)</li><li><i class="kJ"></i>J / I current</li>
+  </ul>
+</header>
+
+<div class="lead">
+  <p>Maxwell’s equations say that the energy of an electromagnetic system moves through space with flux density</p>
+  \[\mathbf S=\frac{1}{\mu_0}\,\mathbf E\times\mathbf B.\]
+  <p>In a resistor that flux enters through the surface, in a capacitor through the rim, and in an antenna it leaves. Each figure here computes S from the fields and checks that it accounts for the power.</p>
+</div>
+
+<div class="maxwell" aria-label="Maxwell’s equations">
+  <div class="row"><span class="lab">Gauss, electric</span>\(\nabla\cdot\mathbf E=\rho/\varepsilon_0\)</div>
+  <div class="row"><span class="lab">Gauss, magnetic</span>\(\nabla\cdot\mathbf B=0\)</div>
+  <div class="row"><span class="lab">Faraday</span>\(\nabla\times\mathbf E=-\partial\mathbf B/\partial t\)</div>
+  <div class="row"><span class="lab">Ampère–Maxwell</span>\(\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\,\partial\mathbf E/\partial t\)</div>
+</div>
+
+<section class="contents" id="figures">
+  <h2>Interactive figures</h2>
+  <p class="sub">Every figure has controls, a read-out, and a short write-up in the margin.</p>
+  <ol>
+    <li><a href="wire.html"><span class="n">F1</span><span class="t">Energy flows into a wire <span class="go">→</span></span><span class="d">Joule heating arrives through the surface; ∮S·dA equals I²R.</span></a></li>
+    <li><a href="capacitor.html"><span class="n">F2</span><span class="t">Energy flows into a charging capacitor <span class="go">→</span></span><span class="d">Displacement current, S entering at the rim, and dU/dt = V·I.</span></a></li>
+    <li><a href="antenna.html"><span class="n">F3</span><span class="t">Energy leaves a radiating dipole <span class="go">→</span></span><span class="d">The exact near and far fields; net power is the same through every sphere.</span></a></li>
+    <li><a href="induction.html"><span class="n">F4</span><span class="t">Energy crosses the gap between two loops <span class="go">→</span></span><span class="d">Mutual inductance, the load loop’s current, and the flux of S into it.</span></a></li>
+    <li><a href="eddy_currents.html"><span class="n">F5</span><span class="t">Work becomes heat in a moving plate <span class="go">→</span></span><span class="d">The exact eddy-current pattern, the braking force, and F·v equal to the heat.</span></a></li>
+  </ol>
+</section>
+
+<section class="contents" id="sections">
+  <h2>Written sections</h2>
+  <p class="sub">Read in order, or jump to the one you want.</p>
+  <ol>
+    <li><a href="chapters/section1.html"><span class="n">§1</span><span class="t">Maxwell’s equations overview</span><span class="d">The four equations in differential and integral form.</span></a></li>
+    <li><a href="chapters/section2.html"><span class="n">§2</span><span class="t">Energy in electromagnetic fields</span><span class="d">Poynting’s theorem and the energy flux of a plane wave.</span></a></li>
+    <li><a href="chapters/section3.html"><span class="n">§3</span><span class="t">Energy flow in real systems</span><span class="d">Wire, capacitor, antenna, coupled coils and eddy currents, one after another.</span></a></li>
+    <li><a href="chapters/section4.html"><span class="n">§4</span><span class="t">Key equations and summary</span><span class="d">The nine formulas the rest of the project leans on.</span></a></li>
+    <li><a href="chapters/section5.html"><span class="n">§5</span><span class="t">Deriving the electromagnetic wave equation</span><span class="d">From the curl equations to light, and the speed of light from μ₀ and ε₀.</span></a></li>
+    <li><a href="chapters/section6.html"><span class="n">§6</span><span class="t">How the figures work</span><span class="d">The models behind the five figures and how each one is checked.</span></a></li>
+    <li><a href="chapters/section7.html"><span class="n">§7</span><span class="t">Reflection</span><span class="d">What changed in how I think about electromagnetism and energy flow.</span></a></li>
+  </ol>
+</section>
+
+<section class="about" id="about">
+  <h2>About this project</h2>
+  <p>An independent deep-dive into where electromagnetic energy goes. It pairs derivations with figures that are built on exact or closed-form field solutions rather than sketches, so the numbers in each read-out can be checked against a circuit or mechanical argument.</p>
+  <p>Built with plain HTML, CSS and JavaScript on canvas, MathJax for the equations, and hosted on GitHub Pages. To talk about it: <a href="mailto:y.fayad1002@gmail.com">y.fayad1002@gmail.com</a>.</p>
+</section>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

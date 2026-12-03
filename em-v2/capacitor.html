@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Capacitor — Where does the energy go?</title>
+  <link rel="stylesheet" href="assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="chapters/section3.html#capacitor">Read the derivation (Section 3 · §2)</a>
+    <span class="here">Figure 2 of 5</span>
+  </nav>
+  <h1>Energy flows <em>into the gap</em> of a charging capacitor</h1>
+  <p class="dek">The wires bring charge to the plates. The energy to build the field between them comes sideways, through the rim.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+  <ul class="key" aria-label="Colour key">
+    <li><i class="kE"></i>E electric field</li><li><i class="kB"></i>B magnetic field</li>
+    <li><i class="kS"></i>S Poynting vector (energy flow)</li><li><i class="kJ"></i>J / I current</li>
+  </ul>
+</header>
+
+<div class="toolbar" role="group" aria-label="Controls">
+  <div class="tb-row">
+    <fieldset class="seg" aria-label="Source"><input type="radio" name="mode" id="mode-rc" value="rc" checked><label for="mode-rc">Charge / discharge</label><input type="radio" name="mode" id="mode-ac" value="ac"><label for="mode-ac">AC</label></fieldset>
+    <label class="ctl"><span class="name">Plate radius</span><input type="range" id="R" min="1" max="6" step="0.5" value="3"><output id="ROut" for="R"></output></label>
+    <label class="ctl"><span class="name">Gap d</span><input type="range" id="d" min="0.5" max="5" step="0.1" value="1"><output id="dOut" for="d"></output></label>
+  </div>
+  <div class="tb-row">
+    <label class="ctl"><span class="name">Voltage</span><input type="range" id="V0" min="1" max="50" step="1" value="10"><output id="V0Out" for="V0"></output></label>
+    <label class="ctl"><span class="name">Series R</span><input type="range" id="Rs" min="10" max="1000" step="10" value="100"><output id="RsOut" for="Rs"></output></label>
+    <button class="btn primary" id="play" type="button" aria-pressed="true">Pause</button>
+    <label class="ctl"><span class="name">Speed</span><input type="range" id="spd" min="0.2" max="3" step="0.1" value="1"><output id="spdOut" for="spd"></output></label>
+  </div>
+</div>
+
+<figure class="figure" id="fig1">
+  <canvas id="fg" class="wide" role="img" aria-label="Cut through a parallel-plate capacitor showing E in the gap, B around the axis and S entering at the rim"></canvas>
+  <figcaption><strong>Figure 1.</strong> A cut through the axis. In the gap, <span class="c-E">E</span> points from the positive to the negative plate. The changing E acts like a current, so <span class="c-B">B</span> circles the axis (⊗ on the right, ⊙ on the left while charging) and grows with distance from it. <span class="c-S">S</span> points inward and is largest at the rim. While discharging, everything reverses and S points out.</figcaption>
+</figure>
+
+<figure class="figure" id="fig2">
+  <canvas id="fp" class="mid" role="img" aria-label="One cycle of V, I, and the Poynting power equal to dU/dt"></canvas>
+  <figcaption><strong>Figure 2.</strong> One cycle, time in units of τ = R<sub>s</sub>C. The amber curve is the power carried in by S, computed by integrating over the rim; the dotted curve is dU/dt of the stored energy ½CV². They are the same curve. <span class="tip">Click the plot to stop at a moment in the cycle.</span></figcaption>
+</figure>
+
+<div class="readout" aria-live="polite">
+  <div class="stat "><div class="k">Capacitance</div><div class="v" id="rC">–</div><div class="s" id="rTau"></div></div>
+  <div class="stat E"><div class="k">Voltage</div><div class="v" id="rV">–</div><div class="s"></div></div>
+  <div class="stat J"><div class="k">Current</div><div class="v" id="rI">–</div><div class="s" id="rVI"></div></div>
+  <div class="stat S"><div class="k">∮S·dA (into gap)</div><div class="v" id="rS">–</div><div class="s">through the rim</div></div>
+  <div class="stat "><div class="k">dU/dt</div><div class="v" id="rD">–</div><div class="s">of ½CV²</div></div>
+  <div class="stat "><div class="k">Stored energy U</div><div class="v" id="rU">–</div><div class="s">½CV²</div></div>
+</div>
+
+<div class="article">
+  <section>
+    <h2>A magnetic field with no current through it</h2>
+    <p>Between the plates there is no conduction current, but \(E=V/d\) is changing. The Ampère–Maxwell law treats \(\varepsilon_0\,\partial E/\partial t\) as a current density. With circular symmetry, a loop of radius r inside the gap encloses a displacement current \(\varepsilon_0\pi r^{2}\,\dot E\), so</p>
+    <div class="disp">\[B_\phi(r)=\frac{\mu_0\varepsilon_0\,r}{2}\,\frac{dE}{dt}\qquad (r&lt;R).\]</div>
+    <p>It grows linearly from zero on the axis, which is why the symbols in Figure 1 get larger away from the centre.</p>
+    <aside class="note"><span class="tag">Try it</span>Use AC so that dE/dt, and so B and S, flips sign smoothly.<button class="try" type="button" data-seg='{"mode": "ac"}'>AC source →</button></aside>
+  </section>
+
+  <section>
+    <h2>Where S points</h2>
+    <p>With \(\mathbf E=-E\hat{\mathbf z}\) (top plate positive) and B circling the axis, \(\mathbf S=\mathbf E\times\mathbf B/\mu_0\) is radial and inward while the voltage is rising:</p>
+    <div class="disp">\[S_r=-\frac{\varepsilon_0}{2}\,r\,E\,\frac{dE}{dt}.\]</div>
+    <p>The flux through the rim, \(2\pi R d\) of area, is</p>
+    <div class="disp">\[P=\varepsilon_0 E\dot E\,\pi R^{2}d = C V\dot V = VI.\]</div>
+    <p>So the Poynting flux through the rim is the electrical power the source delivers.</p>
+  </section>
+
+  <section>
+    <h2>It is stored as field energy</h2>
+    <p>The energy in the gap is \(U=\tfrac12\varepsilon_0E^{2}\,\pi R^{2}d=\tfrac12CV^{2}\). Its rate of change is \(CV\dot V=VI\). Poynting’s theorem is the statement that these agree: what comes in through the rim is what piles up inside. The readouts compare the integral of S with a numerical derivative of U and they match.</p>
+    <p>The same figure works in reverse. When the source discharges the plates, V·I is negative, S points outward, and the field energy leaves through the rim.</p>
+    <aside class="note"><span class="tag">Scale</span>With these sizes C is tens of picofarads, so τ is nanoseconds. The animation is slow motion.</aside>
+  </section>
+
+  <section>
+    <h2>What is simplified</h2>
+    <p>The gap is drawn much larger than it is (d is a few millimetres in a plate of centimetres). The electric field is taken as uniform and zero outside the plates. A real capacitor has fringe fields, and S continues into the region just outside the rim, which is not modelled. The B symbols outside the rim follow \(B\propto 1/r\) from Ampère’s law, but are drawn only to show the pattern continuing. The circuit is quasi-static: the source is slow compared with the light-crossing time of the plates.</p>
+  </section>
+
+</div>
+
+<nav class="pager" aria-label="Figures">
+  <a class="btn ghost" href="wire.html">← Wire</a>
+  <a class="btn" href="chapters/section3.html#capacitor">Read the derivation</a>
+  <a class="btn ghost" href="antenna.html">Antenna →</a>
+</nav>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<noscript>This figure needs JavaScript.</noscript>
+<script src="assets/sim-core.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/capacitor.js"></script>
+</body>
+</html>

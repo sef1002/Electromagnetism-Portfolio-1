@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wire — Where does the energy go?</title>
+  <link rel="stylesheet" href="assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="chapters/section3.html#wire">Read the derivation (Section 3 · §1)</a>
+    <span class="here">Figure 1 of 5</span>
+  </nav>
+  <h1>Energy flows <em>into</em> a current-carrying wire</h1>
+  <p class="dek">Not along it. The battery pushes charge, but the energy that heats the wire arrives through the wire’s surface, carried by the field around it.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+  <ul class="key" aria-label="Colour key">
+    <li><i class="kE"></i>E electric field</li><li><i class="kB"></i>B magnetic field</li>
+    <li><i class="kS"></i>S Poynting vector (energy flow)</li><li><i class="kJ"></i>J / I current</li>
+  </ul>
+</header>
+
+<div class="toolbar" role="group" aria-label="Controls">
+  <div class="tb-row">
+    <fieldset class="seg" aria-label="Material"><input type="radio" name="mat" id="mat-cu" value="cu" checked><label for="mat-cu">Copper</label><input type="radio" name="mat" id="mat-al" value="al"><label for="mat-al">Aluminium</label><input type="radio" name="mat" id="mat-ni" value="ni"><label for="mat-ni">Nichrome</label></fieldset>
+    <label class="ctl"><span class="name">Current I</span><input type="range" id="I" min="0.5" max="50" step="0.5" value="10"><output id="IOut" for="I"></output></label>
+    <label class="ctl"><span class="name">Radius a</span><input type="range" id="rad" min="0.5" max="5" step="0.1" value="1"><output id="radOut" for="rad"></output></label>
+  </div>
+  <div class="tb-row">
+    <button class="btn primary" id="play" type="button" aria-pressed="true">Pause</button>
+    <label class="ctl"><span class="name">Flow speed</span><input type="range" id="spd" min="0.2" max="3" step="0.1" value="1"><output id="spdOut" for="spd"></output></label>
+    <span class="kbdtip"><kbd>Space</kbd> play / pause</span>
+  </div>
+</div>
+
+<figure class="figure" id="fig1">
+  <canvas id="fx" class="wide" role="img" aria-label="Cross-section of a wire: B circles it, S arrows point inward"></canvas>
+  <figcaption><strong>Figure 1.</strong> Looking along the wire, current coming out of the page. <span class="c-B">B</span> circles the wire counter-clockwise; with <span class="c-E">E</span> out of the page, <span class="c-S">S = E×B/μ₀</span> points inward everywhere. Inside the wire S grows with r, outside it falls as 1/r. The moving dots are just a way to see the direction of the flow.</figcaption>
+</figure>
+
+<figure class="figure" id="fig2">
+  <canvas id="fs" class="mid" role="img" aria-label="Side view of the wire with S entering through the surface"></canvas>
+  <figcaption><strong>Figure 2.</strong> Side view (not to scale: the wire is drawn much fatter than it is long). The energy enters along the whole surface, not just at the ends.</figcaption>
+</figure>
+
+<div class="readout" aria-live="polite">
+  <div class="stat E"><div class="k">E along wire</div><div class="v" id="rE">–</div><div class="s">E = J/σ</div></div>
+  <div class="stat B"><div class="k">B at surface</div><div class="v" id="rB">–</div><div class="s">μ₀I / 2πa</div></div>
+  <div class="stat S"><div class="k">S at surface</div><div class="v" id="rS">–</div><div class="s">E·B/μ₀</div></div>
+  <div class="stat "><div class="k">Resistance (1 m)</div><div class="v" id="rR">–</div><div class="s">L / σπa²</div></div>
+  <div class="stat S"><div class="k">Power in, ∮S·dA</div><div class="v" id="rP">–</div><div class="s">through the surface</div></div>
+  <div class="stat "><div class="k">Joule heat, I²R</div><div class="v" id="rI2R">–</div><div class="s">from the circuit</div></div>
+  <div class="stat "><div class="k">Ratio</div><div class="v" id="rRatio">–</div><div class="s">should be 1</div></div>
+</div>
+
+<div class="article">
+  <section>
+    <h2>Inside the wire</h2>
+    <p>To push a current <span class="c-J">I</span> through a resistive wire there has to be an electric field along it. Ohm’s law, \(\mathbf J=\sigma\mathbf E\), gives its size, \(E=I/(\sigma\pi a^{2})\). Ampère’s law gives the magnetic field at the surface, \(B_\phi=\mu_0 I/2\pi a\), and the right-hand rule says it circles the wire.</p>
+    <p>Cross an axial <span class="c-E">E</span> with an azimuthal <span class="c-B">B</span> and you get a radial <span class="c-S">S</span>. The sign works out to inward:</p>
+    <div class="disp">\[\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B=-\frac{E\,B_\phi}{\mu_0}\,\hat{\mathbf r}.\]</div>
+    <aside class="note"><span class="tag">Try it</span>A thin nichrome wire dissipates much more power per metre, so S is far larger.<button class="try" type="button" data-set='{"I": 40, "rad": 0.5}' data-seg='{"mat": "ni"}'>Thin nichrome, 40 A →</button></aside>
+  </section>
+
+  <section>
+    <h2>The power balance</h2>
+    <p>Integrate S over the curved surface of a 1 m length. The area is \(2\pi a L\), so</p>
+    <div class="disp">\[P_{\text{in}}=\frac{E B_\phi}{\mu_0}\,2\pi a L = E\,I\,L = I^{2}R.\]</div>
+    <p>That is exactly the Joule heating. The two readouts above are computed separately (one from fields, one from the circuit), and the ratio stays at 1 for every material and size.</p>
+    <p>The same is true inside. At radius \(r&lt;a\) the inward flux is \(I^2R\,(r/a)^2\), which is the heat made in the volume within r. The wire is heated evenly because S falls off linearly towards the axis.</p>
+    <aside class="note"><span class="tag">Check</span>Change the radius: E goes up as 1/a², B goes down as 1/a, and the product of fields and area still lands on I²R.</aside>
+  </section>
+
+  <section>
+    <h2>What is simplified</h2>
+    <p>In a real circuit, charges on the surface of the wire and the battery shape the field. There is also a small radial E at the surface, which gives an S that runs <em>along</em> the wire and carries the energy from the source. This figure keeps only the part that enters the wire: it takes the axial E to be the same just outside the wire as inside, which is exactly what continuity of the tangential field requires.</p>
+    <p>The currents are steady and the wire is long and straight, so there are no end effects. Conductivities are room-temperature values.</p>
+  </section>
+
+</div>
+
+<nav class="pager" aria-label="Figures">
+  <a class="btn ghost" href="index.html">← Contents</a>
+  <a class="btn" href="chapters/section3.html#wire">Read the derivation</a>
+  <a class="btn ghost" href="capacitor.html">Capacitor →</a>
+</nav>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<noscript>This figure needs JavaScript.</noscript>
+<script src="assets/sim-core.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/wire.js"></script>
+</body>
+</html>

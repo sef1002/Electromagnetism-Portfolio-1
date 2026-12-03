@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 7 — Reflection — Where does the energy go?</title>
+  <link rel="stylesheet" href="../assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="../index.html">Contents</a>
+    
+    <span class="here">Section 7 of 7</span>
+  </nav>
+  <h1>Reflection</h1>
+  <p class="dek">What this project taught me.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+</header>
+
+<main class="chapter">
+  <section id="understanding" class="sec">
+    <h2>1. How my understanding of electromagnetism changed</h2>
+    <p>
+      Before I started this project, I saw Maxwell’s equations as four separate formulas
+      that described different “parts” of electricity and magnetism. Working through the
+      derivations myself changed that. Every time I connected two of the equations and saw
+      a physical behaviour fall out; induction, radiation, energy flow. I started to view
+      them as one coherent system.
+    </p>
+    <p>
+      The biggest shift in understanding came from Section&nbsp;5. Deriving the wave
+      equation from the curl equations made me realise how much structure is already baked
+      into Maxwell’s framework. The speed of light appearing from the constants
+      \( \mu_0 \) and \( \varepsilon_0 \) felt like a turning point: the theory is not a list
+      of laws, it’s a single mechanism that produces all the behaviour modelled in the simulations.
+    </p>
+  </section>
+  <section id="skills" class="sec">
+    <h2>2. Skills I built during this project</h2>
+    <h3>2.1 Mathematical</h3>
+    <p>
+      I became much more comfortable with vector calculus. Using the divergence and curl
+      identities repeatedly, and switching between integral and differential forms,
+      made these tools feel natural rather than formal. I also learned how to justify
+      approximations, when a field term can be dropped and when it cannot, and how each
+      simplification affects the interpretation.
+    </p>
+    <h3>2.2 Coding and visualisation</h3>
+    <p>
+      Writing the simulations forced me to translate formulas into something dynamic and
+      visual. I learned how to build and control a logical grid, animate fields in time,
+      and reflect physical quantities in colours and arrow glyphs. The biggest improvement
+      was learning to debug field animations by reasoning about what should happen
+      physically, not by tweaking values blindly.
+    </p>
+    <h3>2.3 Communication</h3>
+    <p>
+      The process of turning derivations, diagrams and simulations into a single coherent
+      webpage made me reorganise my explanations. Instead of presenting formulas first, I
+      learned to show why a result matters and then derive it cleanly. That changed how I
+      approach explanations in general.
+    </p>
+  </section>
+  <section id="energy" class="sec">
+    <h2>3. What I learned about energy flow</h2>
+    <p>
+      The most surprising result for me was that energy rarely flows where intuition says it
+      does. In every system I studied (wires, capacitors, coils and antennas) the Poynting
+      vector pointed along paths that I wouldn’t have predicted before. Power does not travel
+      inside the wire; it flows in the fields around it. Capacitors do not “store charge”
+      by absorbing it through the plates; energy enters through the edges. Antennas do not
+      shoot power out of the dipole; the fields organise themselves into a pattern that
+      carries energy outward.
+    </p>
+    <p>
+      Seeing the derivations and simulations line up made these ideas feel concrete rather
+      than counterintuitive.
+    </p>
+  </section>
+  <section id="limitations" class="sec">
+    <h2>4. Limitations I became aware of</h2>
+    <p>
+      This project also taught me about what my methods cannot capture. I am not solving
+      Maxwell’s equations numerically, so I do not model diffraction, non-linear materials,
+      or precise spatial interference. I rely on analytic expressions, symmetry arguments
+      and approximations for clarity. The simulations prioritise intuition and visibility
+      over exact numerical accuracy.
+    </p>
+    <p class="note">
+      Recognising these limitations helped me understand how real electromagnetic
+      simulation tools work and why finite-element and finite-difference methods
+      are needed for more complex systems.
+    </p>
+  </section>
+  <section id="future" class="sec">
+    <h2>5. Future directions</h2>
+    <p>
+      If I extend this project, I want to implement a small FDTD solver to model fields
+      without relying on symmetry or analytic expressions. Even a 2-D Yee grid would let
+      me visualise wave propagation, reflection and impedance matching more realistically. 
+      These are concepts i've briefly looked at but felt I didn't have an intuitive enough understanding of them to 
+      include them in this project. 
+    </p>
+    <p>
+      I have since done part of this: the simulations are now interactive figures with
+      controls for geometry, material, frequency and load, in one consistent style, and each one
+      checks its own numbers. What is left is the solver, and the geometries that do not have a
+      closed-form answer.
+    </p>
+  </section>
+  <nav class="pager" aria-label="Sections">
+    <a class="btn ghost" href="section6.html">← Section 6</a>
+    <a class="btn ghost" href="../index.html">Contents</a>
+    <a class="btn ghost" href="../index.html">Contents →</a>
+  </nav>
+</main>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
