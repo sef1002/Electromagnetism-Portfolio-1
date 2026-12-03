@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 2 — Energy in electromagnetic fields — Where does the energy go?</title>
+  <link rel="stylesheet" href="../assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="../index.html">Contents</a>
+    
+    <span class="here">Section 2 of 7</span>
+  </nav>
+  <h1>Energy in electromagnetic fields</h1>
+  <p class="dek">Poynting’s theorem: how field energy is stored, moved and handed to matter.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+</header>
+
+<main class="chapter">
+  <section class="toc">
+    <strong>On this page</strong>
+    <a href="#statement">1. Energy in electromagnetic fields</a>
+    <a href="#derivation">2. Derivation of Poynting’s theorem</a>
+    <a href="#materials">3. General form (E, D, B, H)</a>
+    <a href="#plane-wave">4. Plane-wave energy flux</a>
+  </section>
+  <section id="statement" class="sec">
+    <h2>1. Energy in electromagnetic fields</h2>
+    <p>
+      In this section, I derive the local conservation law for electromagnetic energy.
+      The final result is:
+    </p>
+    <div class="eq">
+      $$\frac{\partial u}{\partial t} + \nabla\cdot \mathbf{S}
+        = -\,\mathbf{E}\cdot\mathbf{J}$$
+    </div>
+    <p>
+      Here:
+    </p>
+    <div class="eq">
+      $$u = \text{energy density in the fields}$$
+      $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B} \quad
+        \text{(Poynting vector; energy flux)}$$
+      $$\mathbf{E}\cdot\mathbf{J} = \text{power delivered to charges (work/heat)}$$
+    </div>
+    <p>
+      This equation expresses that field energy either changes locally, flows out through
+      the boundary, or is transferred into matter.
+    </p>
+  </section>
+  <section id="derivation" class="sec">
+    <h2>2. Derivation of Poynting’s theorem</h2>
+    <p>
+      Consider a region where \( \rho = 0 \) (currents are allowed). Start from the two curl equations:
+    </p>
+    <div class="eq">
+      $$\nabla\times\mathbf{E} = -\,\frac{\partial\mathbf{B}}{\partial t}$$
+      $$\nabla\times\mathbf{B}
+        = \mu_0 \mathbf{J}
+          + \mu_0\varepsilon_0 \frac{\partial\mathbf{E}}{\partial t}$$
+    </div>
+    <p>
+      The next step is to take the dot product of Ampère–Maxwell’s law with
+      \( \mathbf{E} \), and Faraday’s law with \( \mathbf{B} \):
+    </p>
+    <div class="eq">
+      $$\mathbf{E}\cdot(\nabla\times\mathbf{B})
+        = \mu_0 \mathbf{E}\cdot\mathbf{J}
+          + \mu_0\varepsilon_0 \mathbf{E}\cdot\frac{\partial\mathbf{E}}{\partial t}$$
+      $$\mathbf{B}\cdot(\nabla\times\mathbf{E})
+        = -\,\mathbf{B}\cdot\frac{\partial\mathbf{B}}{\partial t}$$
+    </div>
+    <p>
+     Subtract the second expression from the first and apply the vector identity
+      \( \nabla\cdot(\mathbf{E}\times\mathbf{B})
+         = \mathbf{B}\cdot(\nabla\times\mathbf{E})
+           - \mathbf{E}\cdot(\nabla\times\mathbf{B}) \),
+      leading to the conservation law.
+    </p>
+    <p>
+      Substituting these back in gives:
+    </p>
+    <div class="eq">
+      $$\nabla\cdot\left(\frac{1}{\mu_0}\mathbf{E}\times\mathbf{B}\right)
+        + \frac{\partial}{\partial t}
+          \left[\tfrac{1}{2}\varepsilon_0 E^2
+                 + \tfrac{1}{2\mu_0} B^2\right]
+        = -\,\mathbf{E}\cdot\mathbf{J}$$
+    </div>
+    <p>
+      Identifying the energy density and flux as:
+    </p>
+    <div class="eq">
+      $$u = \tfrac{1}{2}\varepsilon_0 E^2 + \tfrac{1}{2\mu_0} B^2$$
+      $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}$$
+    </div>
+    <p>
+      which produces the differential energy conservation law.
+    </p>
+  </section>
+  <section id="materials" class="sec">
+    <h2>3. General form in matter</h2>
+    <p>
+      When working in materials, it is often cleaner to use the fields
+      \( \mathbf{E}, \mathbf{H}, \mathbf{D}, \mathbf{B} \).  
+      Writing the theorem as:
+    </p>
+    <div class="eq">
+      $$\frac{\partial}{\partial t}
+        \left(\tfrac{1}{2}\mathbf{E}\cdot\mathbf{D}
+             + \tfrac{1}{2}\mathbf{B}\cdot\mathbf{H}\right)
+        + \nabla\cdot(\mathbf{E}\times\mathbf{H})
+        = -\,\mathbf{E}\cdot\mathbf{J}_{\text{free}}$$
+    </div>
+    <p>
+      For linear media where \( \mathbf{D}=\varepsilon\mathbf{E} \) and
+      \( \mathbf{B}=\mu\mathbf{H} \), the energy quantities become:
+    </p>
+    <div class="eq">
+      $$u = \tfrac{1}{2}\,\varepsilon E^2 + \tfrac{1}{2\mu}\,B^2$$
+      $$\mathbf{S} = \mathbf{E}\times\mathbf{H}$$
+    </div>
+    <p>
+      This is the form I later use when analysing energy dissipation in conductors
+      and induced fields in eddy-current systems.
+    </p>
+  </section>
+  <section id="plane-wave" class="sec">
+    <h2>4. Plane-wave energy flux</h2>
+    <p>
+      For a plane wave in free space, we can use the relation \(E_0 = cB_0\).  
+      The Poynting vector points in the direction of propagation, and the average
+      energy flux is conveniently expressed using the free-space impedance
+      \( \eta_0 \), where \(E_0\) is the amplitude of the electric field:
+    </p>
+    <div class="eq">
+      $$\langle S \rangle = \frac{E_0^2}{2\eta_0},\qquad \eta_0=\sqrt{\mu_0/\varepsilon_0}\approx 377\,\Omega,$$
+    </div>
+    <p>
+      This connects the conservation law to the actual power carried by
+      electromagnetic waves, which becomes essential for the antenna and
+      radiation sections later in the project.
+    </p>
+  </section>
+  <nav class="pager" aria-label="Sections">
+    <a class="btn ghost" href="section1.html">← Section 1</a>
+    <a class="btn ghost" href="../index.html">Contents</a>
+    <a class="btn ghost" href="section3.html">Section 3 →</a>
+  </nav>
+</main>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

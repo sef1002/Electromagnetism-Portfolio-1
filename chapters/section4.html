@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 4 — Key equations and summary — Where does the energy go?</title>
+  <link rel="stylesheet" href="../assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="../index.html">Contents</a>
+    
+    <span class="here">Section 4 of 7</span>
+  </nav>
+  <h1>Key equations and summary</h1>
+  <p class="dek">The nine formulas the rest of the project leans on.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+</header>
+
+<main class="chapter">
+  <section class="toc">
+    <strong>On this page</strong>
+    <a href="#maxwell">1. Maxwell’s equations (E1–E4)</a>
+    <a href="#energy">2. Energy and power (E5–E6)</a>
+    <a href="#coupling">3. Coupling, force and dissipation (E7–E9)</a>
+  </section>
+  <section id="maxwell" class="sec">
+    <h2>1. Maxwell’s equations (E1–E4)</h2>
+    <p>
+      Here I collect the four field equations that form the starting point for everything
+      else in the project. I use the differential forms throughout the derivations.
+    </p>
+    <div class="eqcard">
+      <div class="eq-label">(E1)</div>
+      <div class="eq-name">Gauss’ Law for Electricity</div>
+      <div class="eq">
+        $$\nabla\cdot\mathbf{E} = \frac{\rho}{\varepsilon_0}$$
+      </div>
+      <div class="eq-notes">
+        Electric charge density \( \rho \) acts as a source (or sink) of the electric field.
+        This is used to interpret charge distributions in the static examples.
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E2)</div>
+      <div class="eq-name">Gauss’ Law for Magnetism</div>
+      <div class="eq">
+        $$\nabla\cdot\mathbf{B} = 0$$
+      </div>
+      <div class="eq-notes">
+        Magnetic monopoles do not appear; magnetic field lines form closed loops.
+        This is consistent with all the figures. 
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E3)</div>
+      <div class="eq-name">Faraday’s Law of Induction</div>
+      <div class="eq">
+        $$\nabla\times\mathbf{E} = -\,\frac{\partial\mathbf{B}}{\partial t}$$
+      </div>
+      <div class="eq-notes">
+        A time-varying magnetic field induces a circulating electric field. The induction and eddy-currents part of the project rely on this.
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E4)</div>
+      <div class="eq-name">Ampère–Maxwell Law</div>
+      <div class="eq">
+        $$\nabla\times\mathbf{B}
+          = \mu_0 \mathbf{J} + \mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}$$
+      </div>
+      <div class="eq-notes">
+        Currents and changing electric fields both act as sources of \( \nabla\times\mathbf{B} \).
+        This is used to justify the magnetic field in the capacitor gap (displacement current)
+        and in the wire/coil systems.
+      </div>
+    </div>
+  </section>
+  <section id="energy" class="sec">
+    <h2>2. Energy and power (E5–E6)</h2>
+    <p>
+      These equations encode how energy moves and transforms in the electromagnetic field.
+      They are central to every simulation in the project.
+    </p>
+    <div class="eqcard">
+      <div class="eq-label">(E5)</div>
+      <div class="eq-name">Poynting Vector</div>
+      <div class="eq">
+        $$\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}$$
+      </div>
+      <div class="eq-notes">
+        Points in the direction of energy flow. Using \( \mathbf{S} \) to show energy flowing
+        into the wire and capacitor, out of the antenna, between coupled coils, and into regions
+        of eddy currents.
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E6)</div>
+      <div class="eq-name">Poynting’s Theorem (Local Energy Conservation)</div>
+      <div class="eq">
+        $$\frac{\partial u}{\partial t} + \nabla\cdot\mathbf{S}
+          = -\,\mathbf{J}\cdot\mathbf{E}$$
+      </div>
+      <div class="eq-notes">
+        This relates the rate of change of field energy \(u\), the divergence of energy flux
+        \(\mathbf{S}\), and the power density delivered to matter \( \mathbf{J}\cdot\mathbf{E} \).
+        Sections 2 and 3 of the project are essentially different applications of this equation.
+      </div>
+    </div>
+  </section>
+  <section id="coupling" class="sec">
+    <h2>3. Coupling, force and dissipation (E7–E9)</h2>
+    <p>
+      The last three equations capture how circuits couple to each other, how charges feel
+      magnetic fields, and how energy is finally dissipated as heat.
+    </p>
+    <div class="eqcard">
+      <div class="eq-label">(E7)</div>
+      <div class="eq-name">Mutual Induction</div>
+      <div class="eq">
+        $$V_2 = -\,M\,\frac{d I_1}{dt}$$
+      </div>
+      <div class="eq-notes">
+        A changing current \(I_1\) in one coil induces a voltage in another coil linked by the
+        same magnetic flux. This is used to connect the circuit view of inductive coupling with
+        the Poynting-vector view between coils.
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E8)</div>
+      <div class="eq-name">Magnetic Force on a Charge</div>
+      <div class="eq">
+        $$\mathbf{F} = q\,\mathbf{v}\times\mathbf{B}$$
+      </div>
+      <div class="eq-notes">
+        This is the basis of motional e.m.f. and appears in the eddy-current and magnetic braking
+        discussion, where motion in a magnetic field leads to induced currents.
+      </div>
+    </div>
+    <div class="eqcard">
+      <div class="eq-label">(E9)</div>
+      <div class="eq-name">Ohmic Power Dissipation</div>
+      <div class="eq">
+        $$P = \mathbf{J}\cdot\mathbf{E} = \sigma E^2$$
+      </div>
+      <div class="eq-notes">
+        Local power density converted into heat in a conductor. This is used when relating
+        Poynting flux into a resistive wire or eddy-current region to actual thermal losses.
+      </div>
+    </div>
+  </section>
+  <nav class="pager" aria-label="Sections">
+    <a class="btn ghost" href="section3.html">← Section 3</a>
+    <a class="btn ghost" href="../index.html">Contents</a>
+    <a class="btn ghost" href="section5.html">Section 5 →</a>
+  </nav>
+</main>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

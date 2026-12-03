@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 5 — Deriving the electromagnetic wave equation — Where does the energy go?</title>
+  <link rel="stylesheet" href="../assets/em.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <nav class="crumb" aria-label="Site">
+    <a href="../index.html">Contents</a>
+    <a href="../antenna.html">Antenna figure</a>
+    <span class="here">Section 5 of 7</span>
+  </nav>
+  <h1>Deriving the electromagnetic wave equation</h1>
+  <p class="dek">From Maxwell’s equations to light.</p>
+  <p class="byline">Yousef Fayad · Maxwell’s equations portfolio</p>
+</header>
+
+<main class="chapter">
+<p class="quote">“Light is an electromagnetic disturbance propagated through the field.” — J. C. Maxwell</p>
+  <section class="toc">
+    <strong>On this page</strong>
+    <a href="#setup">1. Assumptions and starting point</a>
+    <a href="#vectorID">2. Curl-of-curl identity</a>
+    <a href="#Ewave">3. Wave equation for the electric field</a>
+    <a href="#Bwave">4. Wave equation for the magnetic field</a>
+    <a href="#speed">5. Speed of light</a>
+    <a href="#plane">6. Plane-wave solutions</a>
+    <a href="#sim">7. Connection to my antenna simulation</a>
+  </section>
+   <section class="sec" id="historical">
+  <h2>Historical Insight</h2>
+  <p>
+    When Maxwell first combined his four equations and derived a wave equation with speed
+    \( c = 1/\sqrt{\mu_0\varepsilon_0} \), the numerical value matched the already measured
+    speed of light. At the time, this was a shock: light was not thought of as an electrical
+    phenomenon. Maxwell realised that the same field laws describing static charges and
+    steady currents also predict travelling waves, and that these waves propagate at the
+    exact speed of light.
+  </p>
+  <p>
+    This was the moment electromagnetism and optics became one theory. In modern language,
+    light is simply a self-sustaining solution to Maxwell’s equations: a disturbance where
+    changing electric and magnetic fields perpetually generate one another as they move
+    through space.
+  </p>
+</section>
+<section class="sec" id="why">
+  <h2>Why I included this derivation</h2>
+  <p>
+    In the earlier sections of this project, the focus was on applying Maxwell’s equations
+    to specific physical systems: wires, capacitors, inductive coupling and antennas.
+    But every one of those examples relies on a deeper fact: disturbances in the
+    electromagnetic field propagate as waves.
+  </p>
+  <p>
+     This derivation is included because it shows, step by step, how those waves arise
+    directly from the mathematics of Maxwell’s equations. Nothing is assumed. The wave
+    behaviour comes out naturally after applying the curl-of-curl identity and using the
+    divergence laws.
+  </p>
+  <p class="note">
+    This section connects the “engineering” parts of the project to the fundamental physics
+    underneath. The same wave equation derived here governs the far-field of the dipole
+    antenna that I simulate in Section 3.
+  </p>
+</section>
+ <section id="setup" class="sec">
+  <h2>1. Assumptions and starting point</h2>
+  <p>
+    In the previous sections of this project, Maxwell’s equations were used to analyse static
+    fields, induction, energy flow and radiation from real systems. In Section 5, we take a
+    step back and use the same equations to answer a deeper question: <em>what do Maxwell’s
+    equations predict about the propagation of disturbances in empty space?</em>
+  </p>
+  <p>
+    To reveal the wave behaviour hidden inside Maxwell’s equations, we assume free space
+    where there are no charges or currents:
+  </p>
+  <div class="eq">
+    $$\rho = 0, \qquad \mathbf{J} = 0.$$
+  </div>
+  <p>
+    Under these conditions the Maxwell curl equations become:
+  </p>
+  <div class="eq">
+    $$\nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t},$$
+    $$\nabla\times\mathbf{B} = \mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}.$$
+  </div>
+  <p>
+    Together with the divergence laws
+  </p>
+  <div class="eq">
+    $$\nabla\cdot\mathbf{E}=0, \qquad \nabla\cdot\mathbf{B}=0,$$
+  </div>
+  <p>
+    these four equations contain everything necessary for wave propagation. What's shown in
+    this section is that by combining them with a single vector identity, 
+    a differential equation can be derived whose solutions are travelling waves, and that the speed of those
+    waves is fixed entirely by the constants \( \mu_0 \) and \( \varepsilon_0 \).
+  </p>
+  <p class="note">
+    This derivation is the turning point of the theory: it connects the mathematics of
+    Maxwell’s equations to the physical reality of electromagnetic radiation. In the antenna
+    section of this project, the far-field behaviour in the figure is a direct consequence of the
+    wave equation derived here.
+  </p>
+</section>
+  <section id="vectorID" class="sec">
+    <h2>2. Curl-of-curl identity</h2>
+    <p>
+      A key mathematical tool is the vector identity:
+    </p>
+    <div class="eq">
+      $$\nabla\times(\nabla\times\mathbf{F})
+        = \nabla(\nabla\cdot\mathbf{F}) - \nabla^2\mathbf{F}.$$
+    </div>
+    <p>
+      For both \(\mathbf{E}\) and \(\mathbf{B}\), their divergences vanish in free space.
+      This simplifies the identity to:
+    </p>
+    <div class="eq">
+      $$\nabla\times(\nabla\times\mathbf{F})
+        = -\,\nabla^2\mathbf{F}.$$
+    </div>
+    <p>
+      Now applying this identity to each curl equation.
+    </p>
+  </section>
+  <section id="Ewave" class="sec">
+    <h2>3. Deriving the electric-field wave equation</h2>
+    <p>
+      Beginning by taking the curl of Faraday’s law:
+    </p>
+    <div class="eq">
+      $$\nabla\times(\nabla\times\mathbf{E})
+        = -\,\nabla\times\frac{\partial\mathbf{B}}{\partial t}.$$
+    </div>
+    <p>
+      Moving the derivative out of the curl:
+    </p>
+    <div class="eq">
+      $$\nabla\times(\nabla\times\mathbf{E})
+        = -\,\frac{\partial}{\partial t}(\nabla\times\mathbf{B}).$$
+    </div>
+    <p>
+      Substituting Ampère–Maxwell:
+    </p>
+    <div class="eq">
+      $$\nabla\times\mathbf{B}
+        = \mu_0\varepsilon_0\,\frac{\partial\mathbf{E}}{\partial t},$$
+    </div>
+    <p>
+      gives
+    </p>
+    <div class="eq">
+      $$\nabla\times(\nabla\times\mathbf{E})
+        = -\,\mu_0\varepsilon_0\frac{\partial^2\mathbf{E}}{\partial t^2}.$$
+    </div>
+    <p>
+      Using the identity from the previous section:
+    </p>
+    <div class="eq">
+      $$-\,\nabla^2\mathbf{E}
+        = -\,\mu_0\varepsilon_0\frac{\partial^2\mathbf{E}}{\partial t^2}.$$
+    </div>
+    <p>
+      Cancelling the minus signs leaves:
+    </p>
+    <div class="eq">
+      $$\nabla^2\mathbf{E}
+        = \mu_0\varepsilon_0\frac{\partial^2\mathbf{E}}{\partial t^2}.$$
+    </div>
+    <p>
+      This is the electromagnetic wave equation for the electric field.
+    </p>
+  </section>
+  <section id="Bwave" class="sec">
+    <h2>4. Deriving the magnetic-field wave equation</h2>
+    <p>
+      The same steps applied to Ampère–Maxwell’s law yield:
+    </p>
+    <div class="eq">
+      $$\nabla^2\mathbf{B}
+        = \mu_0\varepsilon_0\frac{\partial^2\mathbf{B}}{\partial t^2}.$$
+    </div>
+    <p>
+      Both the electric and magnetic fields satisfy identical wave equations with
+      the same propagation speed. This symmetry is a direct consequence of Maxwell’s
+      equations.
+    </p>
+  </section>
+  <section class="sec" id="importance">
+  <h2>5. The speed of light</h2>
+  <p>
+    This derivation is one of the most significant results in all of physics.
+    By starting entirely from Maxwell’s equations and applying vector identities,
+    we arrive at a wave equation whose propagation speed is fixed by two constants:
+  </p>
+  <div class="eq">
+    $$c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}.$$
+  </div>
+  <p>
+    Importantly, \( \mu_0 \) and \( \varepsilon_0 \) were known from electrostatics and
+    magnetostatics <em>before</em> electromagnetic waves were understood. The fact that
+    these static constants predict a wave speed of
+  </p>
+  <div class="eq">
+    $$3\times10^8\ \text{m/s}$$
+  </div>
+  <p>
+    was Maxwell’s key insight: the electromagnetic field itself supports waves, and their
+    speed matches the measured speed of light. This is where electromagnetism and optics
+    become unified into a single theory.
+  </p>
+  <p>
+    In this project, this derivation connects directly to the behaviour of the antenna
+    figure. The plane-wave region of the dipole radiation is a direct manifestation of
+    the wave equation derived here: the fields are transverse, propagate at speed \(c\),
+    and transport energy through the Poynting vector.
+  </p>
+  <p class="note">
+    This completes the logical arc of Maxwell’s theory: the same equations that describe
+    static charges and steady currents also predict electromagnetic waves; something that
+    fundamentally reshaped physics.
+  </p>
+</section>
+  
+<section id="plane" class="sec">
+  <h2>6. Plane-wave solutions</h2>
+
+  <p>
+    A common solution to the wave equations is the harmonic plane wave:
+  </p>
+
+  <div class="eq">
+    $$\mathbf{E}(z,t) = E_0 \cos(kz - \omega t)\,\hat{\mathbf x},$$
+    $$\mathbf{B}(z,t) = B_0 \cos(kz - \omega t)\,\hat{\mathbf y}.$$
+  </div>
+
+  <p>Substituting into Maxwell’s equations gives the conditions:</p>
+
+  <div class="eq">
+    $$B_0 = \frac{E_0}{c},\qquad k = \frac{\omega}{c}.$$
+  </div>
+
+  <p>So the fields are:</p>
+  <ul>
+    <li>transverse,</li>
+    <li>in phase,</li>
+    <li>mutually perpendicular,</li>
+    <li>and propagate in the \(+\hat{\mathbf z}\) direction.</li>
+  </ul>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 900 230" role="img" aria-label="E and B in phase along the propagation direction">
+      <line x1="20" y1="115" x2="880" y2="115" class="sv-ink" stroke-width="1"/>
+      <path id="ew" class="sv-E" stroke-width="3" d=""/>
+      <path id="bw" class="sv-B" stroke-width="3" stroke-dasharray="1 0" d=""/>
+      <text x="30" y="30" class="sv-tE">E, along x</text>
+      <text x="30" y="214" class="sv-tB">B, along y (drawn on the same axis; in phase with E)</text>
+      <text x="860" y="136" class="sv-t" text-anchor="end">propagation, +z →</text>
+      <line x1="170" y1="198" x2="410" y2="198" class="sv-ink" stroke-width="1.4"/>
+      <text x="290" y="190" class="sv-t" text-anchor="middle">λ</text>
+    </svg>
+    <figcaption>The plane wave: both fields peak together and the wavelength is the spacing between crests.</figcaption>
+  </figure>
+  <script>
+    (function () {
+      var e = '', b = '';
+      for (var i = 0; i <= 430; i++) {
+        var x = 20 + i * 2, ph = (x - 170) / 240 * 2 * Math.PI, c = Math.cos(ph), p = i ? 'L' : 'M';
+        e += p + x + ',' + (115 - 70 * c).toFixed(1);
+        b += p + x + ',' + (115 - 45 * c).toFixed(1);
+      }
+      document.getElementById('ew').setAttribute('d', e);
+      document.getElementById('bw').setAttribute('d', b);
+    })();
+  </script>
+</section>
+
+<section id="summary" class="sec">
+  <h2>Summary of what the derivation reveals</h2>
+
+  <p>
+    By combining Maxwell’s equations with a single vector identity, we arrive at a pair of
+    identical wave equations for the electric and magnetic fields. Their solutions are
+    travelling waves with speed \( c = 1/\sqrt{\mu_0\varepsilon_0} \), meaning that the
+    structure of the electromagnetic field itself determines the universal speed of light.
+  </p>
+
+  <p>
+    This is the unifying result of the theory: electric and magnetic fields are not separate
+    entities but two components of a single propagating wave. Everything from radio antenna
+    radiation to visible light follows from the same equations I began with in Section 1.
+  </p>
+
+  <div class="result">
+    <h3>Key result: the speed of light comes out of Maxwell’s equations</h3>
+    <div class="eq">
+      $$c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8\ \text{m/s}$$
+    </div>
+    <p>
+      This single expression unifies electricity, magnetism and optics. The speed of light is
+      not an assumption; it is a direct mathematical consequence of the field laws.
+    </p>
+  </div>
+</section>
+
+<section id="sim" class="sec">
+  <h2>7. Connection to the antenna figure</h2>
+
+  <p>
+    The far-field region of the dipole antenna in Section 3 behaves like the plane-wave
+    solutions derived here. In that region:
+  </p>
+
+  <ul>
+    <li>\(E\) and \(B\) become transverse and satisfy \(E_0 = cB_0\);</li>
+    <li>the Poynting vector becomes purely radial;</li>
+    <li>the fields fall as \(1/r\) instead of the reactive \(1/r^3\) terms;</li>
+    <li>the radiated intensity follows \(\sin^2\theta\).</li>
+  </ul>
+
+  <p>
+    In the figure you can see the near-field structure give way to a clean outgoing wave as
+    you move away from the dipole, and the hover read-out shows \(E/cB\) approaching 1.
+  </p>
+  <div class="figref"><span class="tag">Interactive figure</span><a href="../antenna.html">Energy leaves a radiating dipole →</a></div>
+</section>
+
+  <nav class="pager" aria-label="Sections">
+    <a class="btn ghost" href="section4.html">← Section 4</a>
+    <a class="btn ghost" href="../index.html">Contents</a>
+    <a class="btn ghost" href="section6.html">Section 6 →</a>
+  </nav>
+</main>
+
+<footer>© <span id="yr"></span> Yousef Fayad · Maxwell’s equations portfolio</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
